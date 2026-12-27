@@ -4,11 +4,16 @@ import { useState, useRef, useEffect } from 'react'
 import { getAvailableTags, parseMarkdown } from '@/app/actions/content'
 import { uploadImage, uploadSimulationToDb } from '@/app/actions/upload'
 import { MarkdownContent } from '@/components/markdown-content'
+import { SketchyFilterDefs, SketchyImage } from '@/components/sketchy-image'
+import { TitleHighlightEditor } from '@/components/title-highlight-editor'
+import { usePublishingStatus } from '@/components/publishing-status-provider'
+import { inferPostTopics } from '@/lib/topics'
+import type { TitleHighlight } from '@/lib/title-highlights'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
-import { FileText, StickyNote, Send, Bold, Italic, Link as LinkIcon, Image as ImageIcon, Code, List, Video, Globe, MonitorPlay, Save, FileCode } from 'lucide-react'
+import { FileText, StickyNote, Send, Bold, Italic, Link as LinkIcon, Image as ImageIcon, Code, List, Video, Globe, MonitorPlay, Save, FileCode, Sparkles } from 'lucide-react'
 import { toast } from 'sonner'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -25,6 +30,8 @@ export interface ContentFormProps {
     id?: string;
     type?: 'post' | 'note';
     title?: string;
+    titleHighlights?: TitleHighlight[];
+    coverImage?: string;
     tags?: string;
     content?: string;
     date?: string;
@@ -39,6 +46,19 @@ export function ContentForm({ initialData, onSubmitAction, isEditMode = false }:
   const [isPreview, setIsPreview] = useState(false)
   const [previewHtml, setPreviewHtml] = useState('')
   const [availableTags, setAvailableTags] = useState<string[]>([])
+  const [suggestedTags, setSuggestedTags] = useState<string[]>([])
+  const [titleText, setTitleText] = useState(initialData?.title || '')
+  const [contentText, setContentText] = useState(initialData?.content || '')
+  const [tagsText, setTagsText] = useState(initialData?.tags || '')
+  const { startPublishing } = usePublishingStatus()
+  const [titleHighlights, setTitleHighlights] = useState<TitleHighlight[]>(
+    initialData?.titleHighlights || []
+  )
+  const [coverImage, setCoverImage] = useState(initialData?.coverImage || '')
+  const [uploadingCover, setUploadingCover] = useState(false)
+  const [coverUploadProgress, setCoverUploadProgress] = useState<number | null>(null)
+  const coverInputRef = useRef<HTMLInputElement>(null)
+  const initializedKeyRef = useRef<string | null>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const tagsInputRef = useRef<HTMLInputElement>(null)
   const router = useRouter()
@@ -63,10 +83,21 @@ export function ContentForm({ initialData, onSubmitAction, isEditMode = false }:
 
   useEffect(() => {
     getAvailableTags().then(tags => setAvailableTags(tags))
+
+    const initKey = isEditMode ? `edit:${initialData?.id || ''}` : 'create'
+    if (initializedKeyRef.current === initKey) {
+      return
+    }
+    initializedKeyRef.current = initKey
     
     if (initialData) {
       if (textareaRef.current) textareaRef.current.value = initialData.content || ''
+      setContentText(initialData.content || '')
       if (tagsInputRef.current) tagsInputRef.current.value = initialData.tags || ''
+      setTagsText(initialData.tags || '')
+      setCoverImage(initialData.coverImage || '')
+      setTitleText(initialData.title || '')
+      setTitleHighlights(initialData.titleHighlights || [])
       const titleInput = document.getElementById('title') as HTMLInputElement
       if (titleInput && initialData.title) titleInput.value = initialData.title
     } else {
@@ -76,8 +107,13 @@ export function ContentForm({ initialData, onSubmitAction, isEditMode = false }:
         try {
           const draft = JSON.parse(savedDraft)
           if (draft.type) setType(draft.type)
+          if (draft.coverImage) setCoverImage(draft.coverImage)
+          if (draft.title) setTitleText(draft.title)
+          if (draft.content) setContentText(draft.content)
+          if (Array.isArray(draft.titleHighlights)) setTitleHighlights(draft.titleHighlights)
           if (textareaRef.current) textareaRef.current.value = draft.content || ''
           if (tagsInputRef.current) tagsInputRef.current.value = draft.tags || ''
+          if (draft.tags) setTagsText(draft.tags)
           const titleInput = document.getElementById('title') as HTMLInputElement
           if (titleInput) titleInput.value = draft.title || ''
           toast.info('Draft restored', { description: 'Your unsaved content was loaded.' })
@@ -86,11 +122,28 @@ export function ContentForm({ initialData, onSubmitAction, isEditMode = false }:
     }
   }, [initialData])
 
+  const refreshSuggestedTags = () => {
+    const titleInput = document.getElementById('title') as HTMLInputElement | null
+    const titleText = titleInput?.value || ''
+    const bodyText = textareaRef.current?.value || ''
+    if (!titleText.trim() && !bodyText.trim()) {
+      setSuggestedTags([])
+      return
+    }
+    const inferred = inferPostTopics(titleText, bodyText, [], 3)
+    setSuggestedTags(inferred)
+  }
+
   const saveDraft = () => {
+    setContentText(textareaRef.current?.value || '')
+    setTagsText(tagsInputRef.current?.value || '')
+    refreshSuggestedTags()
     if (isEditMode) return // Don't autosave draft in edit mode
     const titleInput = document.getElementById('title') as HTMLInputElement
     const draft = {
       type,
+      coverImage,
+      titleHighlights,
       content: textareaRef.current?.value || '',
       tags: tagsInputRef.current?.value || '',
       title: titleInput?.value || ''
@@ -206,18 +259,75 @@ export function ContentForm({ initialData, onSubmitAction, isEditMode = false }:
 
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [uploadingImage, setUploadingImage] = useState(false)
+  const [imageUploadProgress, setImageUploadProgress] = useState<number | null>(null)
+
+  const uploadWithProgress = (
+    formData: FormData,
+    onProgress: (percent: number) => void
+  ): Promise<{ success: boolean; url?: string; message: string }> => {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest()
+      xhr.open('POST', '/api/upload')
+
+      xhr.upload.onprogress = (event) => {
+        if (event.lengthComputable) {
+          const percent = Math.min(99, Math.round((event.loaded / event.total) * 100))
+          onProgress(percent)
+        }
+      }
+
+      xhr.onload = () => {
+        onProgress(100)
+        try {
+          const data = JSON.parse(xhr.responseText)
+          resolve(data)
+        } catch {
+          reject(new Error('Invalid server response'))
+        }
+      }
+
+      xhr.onerror = () => reject(new Error('Network error during upload'))
+      xhr.send(formData)
+    })
+  }
+
+  const compressImageIfNeeded = async (file: File): Promise<File> => {
+    if (!file.type.startsWith('image/') || file.type === 'image/svg+xml' || file.size <= 600_000) {
+      return file
+    }
+    try {
+      const bitmap = await createImageBitmap(file)
+      const maxWidth = 1600
+      const scale = bitmap.width > maxWidth ? maxWidth / bitmap.width : 1
+      const canvas = document.createElement('canvas')
+      canvas.width = Math.round(bitmap.width * scale)
+      canvas.height = Math.round(bitmap.height * scale)
+      const ctx = canvas.getContext('2d')
+      if (!ctx) return file
+      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, 'image/jpeg', 0.85)
+      )
+      if (!blob) return file
+      return new File([blob], file.name.replace(/\.[^.]+$/, '.jpg'), { type: 'image/jpeg' })
+    } catch {
+      return file
+    }
+  }
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
+    const rawFile = e.target.files?.[0]
+    if (!rawFile) return
 
     setUploadingImage(true)
+    setImageUploadProgress(0)
+    const file = await compressImageIfNeeded(rawFile)
     const formData = new FormData()
     formData.append('image', file)
 
     try {
-      const res = await uploadImage(formData)
-      if (res.success) {
+      const res = await uploadWithProgress(formData, setImageUploadProgress)
+      if (res.success && res.url) {
         insertMarkdown(`![${file.name.split('.')[0]}](${res.url})`)
         toast.success('Image uploaded successfully')
       } else {
@@ -227,6 +337,7 @@ export function ContentForm({ initialData, onSubmitAction, isEditMode = false }:
       toast.error('Failed to upload image')
     } finally {
       setUploadingImage(false)
+      setImageUploadProgress(null)
       if (fileInputRef.current) {
         fileInputRef.current.value = ''
       }
@@ -266,42 +377,69 @@ export function ContentForm({ initialData, onSubmitAction, isEditMode = false }:
     }
   }
 
+  const handleCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawFile = e.target.files?.[0]
+    if (!rawFile) return
+
+    setUploadingCover(true)
+    setCoverUploadProgress(0)
+    const file = await compressImageIfNeeded(rawFile)
+    const formData = new FormData()
+    formData.append('image', file)
+
+    try {
+      const res = await uploadWithProgress(formData, setCoverUploadProgress)
+      if (res.success && res.url) {
+        setCoverImage(res.url)
+        toast.success('Cover image uploaded!')
+      } else {
+        toast.error(res.message)
+      }
+    } catch {
+      toast.error('Failed to upload cover image')
+    } finally {
+      setUploadingCover(false)
+      setTimeout(() => setCoverUploadProgress(null), 600)
+      if (coverInputRef.current) {
+        coverInputRef.current.value = ''
+      }
+    }
+  }
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setLoading(true)
-    
+
     const form = e.currentTarget
     const formData = new FormData(form)
     formData.set('type', type)
+    formData.set('coverImage', coverImage)
+    formData.set('titleHighlights', JSON.stringify(titleHighlights))
     if (initialData?.id) {
       formData.set('id', initialData.id)
     }
-    
-    try {
-      const res = await onSubmitAction(formData)
-      if (res.success) {
-        toast.success('Success!', {
-          description: res.message,
-        })
-        if (!isEditMode) {
-          form.reset()
-          localStorage.removeItem('blog-draft')
-        }
-        if (isEditMode) {
-           router.push(type === 'post' ? `/posts/${initialData?.id}` : `/notes`)
-        }
-      } else {
-        toast.error('Failed to save', {
-          description: res.message
-        })
-      }
-    } catch (err: any) {
-      toast.error('An error occurred', {
-        description: err.message
-      })
-    } finally {
-      setLoading(false)
-    }
+
+    const submittedTitle =
+      type === 'post'
+        ? (formData.get('title') as string) || titleText
+        : 'Daily Log'
+
+    const redirectTo = isEditMode
+      ? type === 'post'
+        ? `/posts/${initialData?.id}`
+        : '/notes'
+      : type === 'post'
+        ? '/'
+        : '/notes'
+
+    startPublishing({
+      title: submittedTitle,
+      type,
+      isEditMode,
+      redirectTo,
+      formData,
+      action: onSubmitAction,
+    })
   }
 
   const embedTypeConfig = {
@@ -389,12 +527,100 @@ export function ContentForm({ initialData, onSubmitAction, isEditMode = false }:
                     <Input 
                       id="title" 
                       name="title" 
-                      onChange={saveDraft}
+                      onChange={(e) => {
+                        setTitleText(e.target.value)
+                        saveDraft()
+                      }}
                       placeholder="What are you writing about?"
                       required 
                       defaultValue={initialData?.title}
                       className="h-12 bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus-visible:ring-1 focus-visible:ring-zinc-400 dark:focus-visible:ring-zinc-600 transition-all"
                     />
+                    <TitleHighlightEditor
+                      title={titleText}
+                      highlights={titleHighlights}
+                      onChange={setTitleHighlights}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="coverImage" className="text-zinc-700 dark:text-zinc-300">
+                      Cover Image <span className="text-xs font-normal text-zinc-400">(optional)</span>
+                    </Label>
+                    <div className="flex flex-col sm:flex-row gap-2">
+                      <Input
+                        id="coverImage"
+                        name="coverImage"
+                        value={coverImage}
+                        onChange={(e) => {
+                          setCoverImage(e.target.value)
+                          saveDraft()
+                        }}
+                        placeholder="https://... or upload a cover image"
+                        className="flex-1 bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus-visible:ring-1 focus-visible:ring-zinc-400 dark:focus-visible:ring-zinc-600 transition-all"
+                      />
+                      <input
+                        type="file"
+                        ref={coverInputRef}
+                        onChange={handleCoverUpload}
+                        accept="image/*"
+                        className="hidden"
+                      />
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => coverInputRef.current?.click()}
+                        disabled={uploadingCover}
+                        className="shrink-0 tabular-nums"
+                      >
+                        <ImageIcon className="w-4 h-4 mr-2" />
+                        {uploadingCover
+                          ? `Uploading ${coverUploadProgress ?? 0}%`
+                          : 'Upload Cover'}
+                      </Button>
+                      {coverImage && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          onClick={() => setCoverImage('')}
+                          className="shrink-0 text-zinc-500"
+                        >
+                          Clear
+                        </Button>
+                      )}
+                    </div>
+                    {uploadingCover && coverUploadProgress !== null && (
+                      <div className="space-y-1 pt-1">
+                        <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
+                          <span>Uploading cover image...</span>
+                          <span className="font-medium text-zinc-900 dark:text-zinc-100">
+                            {coverUploadProgress}%
+                          </span>
+                        </div>
+                        <div className="h-1.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+                          <div
+                            className="h-full bg-[#DC3B26] transition-all duration-150"
+                            style={{ width: `${coverUploadProgress}%` }}
+                          />
+                        </div>
+                      </div>
+                    )}
+                    <div className="pt-2">
+                      <p className="font-editorial-mono text-[10px] uppercase tracking-wider text-zinc-400 mb-1.5">
+                        {coverImage ? 'Custom Cover Preview' : 'Auto Tag-Matched Poster Preview'}
+                      </p>
+                      <SketchyImage
+                        src={coverImage}
+                        tags={
+                          tagsText.trim()
+                            ? tagsText.split(',').map((t) => t.trim()).filter(Boolean)
+                            : suggestedTags
+                        }
+                        decorative={false}
+                        alt="Cover preview"
+                        variant="thumbnail"
+                        className="w-56"
+                      />
+                    </div>
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="tags" className="text-zinc-700 dark:text-zinc-300">Tags</Label>
@@ -407,6 +633,24 @@ export function ContentForm({ initialData, onSubmitAction, isEditMode = false }:
                       defaultValue={initialData?.tags}
                       className="bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus-visible:ring-1 focus-visible:ring-zinc-400 dark:focus-visible:ring-zinc-600 transition-all"
                     />
+                    {suggestedTags.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-2 mt-2">
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-[#DC3B26]">
+                          <Sparkles className="w-3 h-3" />
+                          Suggested:
+                        </span>
+                        {suggestedTags.map((tag) => (
+                          <button
+                            key={`suggested-${tag}`}
+                            type="button"
+                            onClick={() => appendTag(tag)}
+                            className="text-xs bg-[#DC3B26]/10 text-[#DC3B26] border border-[#DC3B26]/30 px-2 py-1 rounded-md hover:bg-[#DC3B26]/20 transition-colors"
+                          >
+                            + {tag}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                     {availableTags.length > 0 && (
                       <div className="flex flex-wrap gap-2 mt-2">
                         {availableTags.map(tag => (
@@ -483,11 +727,11 @@ export function ContentForm({ initialData, onSubmitAction, isEditMode = false }:
                     type="button" 
                     onClick={() => fileInputRef.current?.click()} 
                     disabled={uploadingImage}
-                    className={`p-1.5 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded text-zinc-600 dark:text-zinc-300 ${uploadingImage ? 'opacity-50 cursor-wait' : ''}`} 
+                    className={`px-1.5 py-1 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded text-zinc-600 dark:text-zinc-300 inline-flex items-center gap-1 tabular-nums ${uploadingImage ? 'opacity-70 cursor-wait' : ''}`} 
                     title="Upload Image"
                   >
                     {uploadingImage ? (
-                      <svg className="animate-spin w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                      <span className="text-[11px] font-medium">{imageUploadProgress ?? 0}%</span>
                     ) : (
                       <ImageIcon className="w-4 h-4" />
                     )}
@@ -568,10 +812,23 @@ export function ContentForm({ initialData, onSubmitAction, isEditMode = false }:
               />
             </div>
             
-            <div className="pt-6 border-t border-zinc-200 dark:border-zinc-800 flex justify-end">
+            <div className="pt-6 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="text-xs font-editorial-mono text-zinc-500 dark:text-zinc-400">
+                {(type === 'note' || titleText.trim().length > 0) && contentText.trim().length > 0 ? (
+                  <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                    All required fields filled — ready to publish
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-amber-400" />
+                    Fill in {type === 'post' && !titleText.trim() ? 'title & ' : ''}content to publish
+                  </span>
+                )}
+              </div>
               <Button 
                 type="submit" 
-                disabled={loading}
+                disabled={loading || uploadingCover || uploadingImage}
                 className="w-full sm:w-auto h-11 px-8 bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-900 transition-colors"
               >
                 {loading ? (

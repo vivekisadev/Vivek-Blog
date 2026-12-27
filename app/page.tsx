@@ -4,13 +4,25 @@ import { HomeContent } from "@/components/home-content"
 import { getAllPostsMeta, getTagsFromPosts, getAllNotesMeta } from "@/lib/cache"
 import Loading from '@/app/loading'
 import prisma from "@/lib/prisma"
+import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL, getBlogListJsonLd } from "@/lib/seo"
 
 export const metadata: Metadata = {
-  title: "Vivek's Blog",
-  description: 'love, code, and write.',
+  title: `${AUTHOR_NAME} — Blog, Engineering & Notes`,
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title: "Vivek's Blog",
-    description: 'Love, code, and write.',
+    title: `${AUTHOR_NAME} — Blog, Engineering & Notes`,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${AUTHOR_NAME} — Blog, Engineering & Notes`,
+    description: SITE_DESCRIPTION,
   },
 }
 
@@ -63,9 +75,17 @@ export default async function Home() {
   const initialData = await getInitialData()
   
   return (
-    <Suspense fallback={<Loading />}>
-      <HomeContent initialData={initialData} />
-    </Suspense>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(getBlogListJsonLd(initialData.allPosts)),
+        }}
+      />
+      <Suspense fallback={<Loading />}>
+        <HomeContent initialData={initialData} />
+      </Suspense>
+    </>
   )
 }
 

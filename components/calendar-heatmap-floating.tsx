@@ -1,4 +1,5 @@
 "use client"
+
 import { useState } from "react"
 import { CalendarHeatmap } from "@/components/calendar-heatmap"
 import { Calendar as CalendarIcon, EyeOff } from "lucide-react"
@@ -10,20 +11,26 @@ type Props = {
 
 export function CalendarHeatmapFloating({ posts, notes }: Props) {
   const [showCalendar, setShowCalendar] = useState(false)
+
   return (
-    <div className="fixed left-10 z-40 hidden md:block select-none" style={{ top: '115px' }}>
-      <button
-        className={`absolute left-2 -top-7 z-50 w-7 h-7 flex items-center justify-center rounded-full bg-white/60 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:text-zinc-800 dark:hover:text-zinc-100 transition-all duration-200 ease-out hover:scale-110 active:scale-95 shadow`}
-        onClick={() => setShowCalendar(v => !v)}
-        aria-label={showCalendar ? "隐藏日历" : "显示日历"}
-      >
-        {showCalendar ? <EyeOff className="w-4 h-4" /> : <CalendarIcon className="w-4 h-4" />}
-      </button>
+    <div className="relative select-none">
+      <div className="flex items-center justify-between">
+        <button
+          type="button"
+          onClick={() => setShowCalendar((v) => !v)}
+          aria-label={showCalendar ? "Hide activity calendar" : "Show activity calendar"}
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/70 dark:bg-zinc-900/70 border border-[#E5E0D5] dark:border-zinc-800 text-xs font-editorial-mono text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-400 transition-colors"
+        >
+          {showCalendar ? <EyeOff className="w-3.5 h-3.5" /> : <CalendarIcon className="w-3.5 h-3.5" />}
+          <span>{showCalendar ? "Hide writing activity" : "Writing activity"}</span>
+        </button>
+      </div>
+
       {showCalendar && (
-        <div className="mt-3 rounded-xl bg-white/60 dark:bg-zinc-900/60 shadow-lg border border-zinc-200 dark:border-zinc-700 p-4 backdrop-blur-md backdrop-saturate-150">
+        <div className="mt-3 rounded-2xl bg-white/70 dark:bg-zinc-900/60 border border-[#E5E0D5] dark:border-zinc-800 p-4 overflow-x-auto">
           <CalendarHeatmap posts={posts} notes={notes} />
         </div>
       )}
     </div>
   )
-} 
+}

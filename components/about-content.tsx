@@ -1,78 +1,56 @@
 "use client"
 
 import { useState, useEffect, useRef } from "react"
-import { Github,  Mail,  Rss, MessageCircle, User, Settings } from "lucide-react"
-import { FaInstagram, FaLinkedin } from 'react-icons/fa';
+import { ArrowUpRight, Settings } from "lucide-react"
 import { Footer } from "@/components/footer"
-import { OptimizedImage } from "@/components/ui/optimized-image"
 import { verifyAdminPassword } from "@/app/actions/auth"
 import Link from "next/link"
 
-interface Post {
-  id: string
-  title: string
-  date: string
-  excerpt: string
-  tags?: string[]
-  category?: string
-  content: string
-}
-
 interface AboutContentProps {
   initialStats: {
-    posts: number;
-    notes: number;
-    tags: number;
-  };
+    posts: number
+    notes: number
+    tags: number
+  }
 }
 
-const use3DEffect = (ref: React.RefObject<HTMLDivElement | null>, intensity: number = 10) => {
+const use3DEffect = (ref: React.RefObject<HTMLDivElement | null>, intensity: number = 12) => {
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!ref.current) return
-
     const rect = ref.current.getBoundingClientRect()
     const x = e.clientX - rect.left
     const y = e.clientY - rect.top
-
     const centerX = rect.width / 2
     const centerY = rect.height / 2
-
     const rotateX = (y - centerY) / intensity
     const rotateY = (centerX - x) / intensity
-
-    ref.current.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.1)`
+    ref.current.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`
   }
 
   const handleMouseLeave = () => {
     if (ref.current) {
-      ref.current.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)'
+      ref.current.style.transform = "perspective(1000px) rotateX(0) rotateY(0) scale(1)"
     }
   }
 
-  return {
-    onMouseMove: handleMouseMove,
-    onMouseLeave: handleMouseLeave
-  }
+  return { onMouseMove: handleMouseMove, onMouseLeave: handleMouseLeave }
 }
 
 export function AboutContent({ initialStats }: AboutContentProps) {
-  const [copied, setCopied] = useState<'email' | 'wechat' | null>(null)
-  const [stats, setStats] = useState(initialStats)
+  const [copied, setCopied] = useState(false)
   const imageRef = useRef<HTMLDivElement>(null)
-  const { onMouseMove, onMouseLeave } = use3DEffect(imageRef, 8)
+  const { onMouseMove, onMouseLeave } = use3DEffect(imageRef, 12)
 
-  const copyToClipboard = async (text: string, type: 'email' | 'wechat') => {
+  const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(text)
-      setCopied(type)
-      setTimeout(() => setCopied(null), 2000)
+      await navigator.clipboard.writeText("iamvivek1602@gmail.com")
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
     } catch (err) {
-      console.error(`Failed to copy ${type}:`, err)
+      console.error("Failed to copy email:", err)
     }
   }
 
-  const copyEmail = () => copyToClipboard("iamvivek1602@gmail.com", 'email')
-  
   // Admin panel state
   const [showAdminPrompt, setShowAdminPrompt] = useState(false)
   const [adminPassword, setAdminPassword] = useState("")
@@ -103,207 +81,169 @@ export function AboutContent({ initialStats }: AboutContentProps) {
     setAdminLoading(false)
   }
 
+  const socialLinks = [
+    { label: "Portfolio", href: "https://thisisvivek.in" },
+    { label: "GitHub", href: "https://github.com/vivekisadev" },
+    { label: "Instagram", href: "https://www.instagram.com/iamvivek1602/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/vivekverma16/" },
+  ]
+
   return (
-    <div className="max-w-3xl mx-auto px-4 py-6">
-      <main className="mt-8">
-        <div className="flex flex-col md:flex-row items-center gap-8 mb-12">
-          <div 
-            ref={imageRef}
-            onMouseMove={onMouseMove}
-            onMouseLeave={onMouseLeave}
-            className="w-32 h-32 md:w-48 md:h-48 relative rounded-xl overflow-hidden 
-              ring-2 ring-zinc-100/50 dark:ring-zinc-800/50
-              border border-zinc-200/50 dark:border-zinc-700/50
-              hover:border-zinc-300/50 dark:hover:border-zinc-600/50
-              transition-all duration-300 ease-out
-              group shrink-0"
-          >
-            <OptimizedImage
-              src="/viveklogo.jpg"
-              alt="Vivek's photo"
-              width={192}
-              height={192}
-              className="object-cover transition-all duration-300 ease-out "
-              priority
-              sizes="(max-width: 768px) 128px, 192px"
-              quality={100}
-            
-            />
-          </div>
-          <div className="flex-1 space-y-6 text-center md:text-left">
-            <div>
-              <h1 className="text-3xl font-bold mb-2">Hi, I'm Vivek</h1>
-              <p className="text-lg text-zinc-600 dark:text-zinc-400">I Love to code and write.
-                <span role="img" aria-label="emoji">&#128540;</span>
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+      <main>
+        {/* Hero */}
+        <section className="pb-10 border-b border-[#E5E0D5] dark:border-zinc-800">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div className="md:col-span-7 space-y-4">
+              <h1 className="font-editorial text-5xl sm:text-6xl font-medium tracking-tight text-zinc-900 dark:text-zinc-100 leading-[1.05]">
+                Hi, I&apos;m <em className="italic font-normal">Vivek</em>
+                <span className="text-[#DC3B26]">.</span>
+              </h1>
+              <p className="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400">
+                I love to code and write.
               </p>
 
+              <div className="pt-3 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                {socialLinks.slice(0, 3).map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-[#DC3B26] transition-colors"
+                  >
+                    <span>{link.label}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500" />
+                  </a>
+                ))}
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="relative inline-flex items-center gap-1 hover:text-[#DC3B26] transition-colors"
+                >
+                  <span>Mail</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500" />
+                  {copied && (
+                    <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-[11px] rounded whitespace-nowrap">
+                      Copied email
+                    </span>
+                  )}
+                </button>
+                <a
+                  href={socialLinks[3].href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-[#DC3B26] transition-colors"
+                >
+                  <span>{socialLinks[3].label}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500" />
+                </a>
+              </div>
             </div>
-            <div className="flex flex-wrap justify-center md:justify-start gap-3">
-              <a
-                href="https://thisisvivek.vercel.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center px-4 py-2 rounded-lg
-                  bg-zinc-100/50 dark:bg-zinc-800/50
-                  hover:bg-zinc-200/50 dark:hover:bg-zinc-700/50
-                  border border-zinc-200/50 dark:border-zinc-700/50
-                  hover:border-zinc-300/50 dark:hover:border-zinc-600/50
-                  text-zinc-600 dark:text-zinc-400
-                  hover:text-zinc-800 dark:hover:text-zinc-200
-                  transition-colors
-                  group"
-              >
-                <User className="h-5 w-5 mr-2" />
-                <span>Works</span>
-              </a>
-              <a
-                href="https://github.com/vivekisadev"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center px-4 py-2 rounded-lg 
-                  bg-zinc-100/50 dark:bg-zinc-800/50
-                  hover:bg-zinc-200/50 dark:hover:bg-zinc-700/50
-                  border border-zinc-200/50 dark:border-zinc-700/50
-                  hover:border-zinc-300/50 dark:hover:border-zinc-600/50
-                  text-zinc-600 dark:text-zinc-400
-                  hover:text-zinc-800 dark:hover:text-zinc-200
-                  transition-colors"
-              >
-                <Github className="h-5 w-5 mr-2" />
-                <span>GitHub</span>
-              </a>
-              <a
-                href="https://www.instagram.com/iamvivek1602/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center px-4 py-2 rounded-lg 
-                  bg-zinc-100/50 dark:bg-zinc-800/50
-                  hover:bg-zinc-200/50 dark:hover:bg-zinc-700/50
-                  border border-zinc-200/50 dark:border-zinc-700/50
-                  hover:border-zinc-300/50 dark:hover:border-zinc-600/50
-                  text-zinc-600 dark:text-zinc-400
-                  hover:text-zinc-800 dark:hover:text-zinc-200
-                  transition-colors"
-              >
-                <FaInstagram className="h-5 w-5 mr-2" />
-                <span>Instagram</span>
-              </a>
-              <button
-                onClick={copyEmail}
-                className="flex items-center px-4 py-2 rounded-lg 
-                  bg-zinc-100/50 dark:bg-zinc-800/50
-                  hover:bg-zinc-200/50 dark:hover:bg-zinc-700/50
-                  border border-zinc-200/50 dark:border-zinc-700/50
-                  hover:border-zinc-300/50 dark:hover:border-zinc-600/50
-                  text-zinc-600 dark:text-zinc-400
-                  hover:text-zinc-800 dark:hover:text-zinc-200
-                  transition-colors group relative"
-              >
-                <Mail className="h-5 w-5 mr-2" />
-                <span>Mail</span>
-                {copied === 'email' && (
-                  <div className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-zinc-800 text-white text-xs rounded-md whitespace-nowrap">
-                    Copied to clipboard
-                  </div>
-                )}
-              </button>
-              <a
-                href="https://www.linkedin.com/in/vivekverma16/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center px-4 py-2 rounded-lg
-                  bg-zinc-100/50 dark:bg-zinc-800/50
-                  hover:bg-zinc-200/50 dark:hover:bg-zinc-700/50
-                  border border-zinc-200/50 dark:border-zinc-700/50
-                  hover:border-zinc-300/50 dark:hover:border-zinc-600/50
-                  text-zinc-600 dark:text-zinc-400
-                  hover:text-zinc-800 dark:hover:text-zinc-200
-                  transition-colors
-                  group"
-              >
-                <User className="h-5 w-5 mr-2" />
-                <span>LinkedIn</span>
-              </a>
-              
+
+            <div
+              ref={imageRef}
+              onMouseMove={onMouseMove}
+              onMouseLeave={onMouseLeave}
+              className="md:col-span-5 flex justify-center transition-transform duration-300 ease-out"
+            >
+              <div className="w-56 h-56 sm:w-64 sm:h-64 rounded-full overflow-hidden bg-[#F8F6F1] dark:bg-[#EFECE4] border border-[#E5E0D5] dark:border-zinc-700 shadow-sm">
+                <img
+                  src="/viveklogo.jpg"
+                  alt="Vivek Verma"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div className="space-y-6">
-          <div className="relative mb-8">
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-50/10 via-purple-50/10 to-pink-50/10 dark:from-blue-900/5 dark:via-purple-900/5 dark:to-pink-900/5 blur-3xl" />
-            <div className="relative p-8 rounded-2xl bg-zinc-50/50 dark:bg-zinc-800/50 backdrop-blur-md backdrop-saturate-150 border border-zinc-200/50 dark:border-zinc-700/50 hover:border-zinc-300/50 dark:hover:border-zinc-600/50 transition-all duration-300">
-              <h2 className="text-xl font-semibold mb-4">Bits of Me</h2>
-              <div className="space-y-4">
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Building with code, thinking in verses. I explore technology, write about what I learn, and occasionally lace logic with poetry. This space is where my love for tech, words, and ideas come together—bit by bit, line by line..</p>
-                <div className="grid grid-cols-3 gap-4">
-                  <div className="flex flex-col items-center p-4 rounded-xl bg-zinc-50/50 dark:bg-zinc-800/50 
-                    hover:bg-zinc-100/50 dark:hover:bg-zinc-800/50 
-                    border border-zinc-200/50 dark:border-zinc-700/50
-                    hover:border-zinc-300/50 dark:hover:border-zinc-600/50
-                    transition-colors">
-                    <span className="text-xl font-medium text-zinc-800 dark:text-zinc-200 mb-1">{stats.posts}</span>
-                    <span className="text-sm text-zinc-500 dark:text-zinc-400">Articles</span>
-                  </div>
-                  <div className="flex flex-col items-center p-4 rounded-xl bg-zinc-50/50 dark:bg-zinc-800/50 
-                    hover:bg-zinc-100/50 dark:hover:bg-zinc-800/50 
-                    border border-zinc-200/50 dark:border-zinc-700/50
-                    hover:border-zinc-300/50 dark:hover:border-zinc-600/50
-                    transition-colors">
-                    <span className="text-xl font-medium text-zinc-800 dark:text-zinc-200 mb-1">{stats.notes}</span>
-                    <span className="text-sm text-zinc-500 dark:text-zinc-400">My Logs</span>
-                  </div>
-                  <div className="flex flex-col items-center p-4 rounded-xl bg-zinc-50/50 dark:bg-zinc-800/50 
-                    hover:bg-zinc-100/50 dark:hover:bg-zinc-800/50 
-                    border border-zinc-200/50 dark:border-zinc-700/50
-                    hover:border-zinc-300/50 dark:hover:border-zinc-600/50
-                    transition-colors">
-                    <span className="text-xl font-medium text-zinc-800 dark:text-zinc-200 mb-1">{stats.tags}</span>
-                    <span className="text-sm text-zinc-500 dark:text-zinc-400">Label</span>
-                  </div>
+        {/* Bits of Me */}
+        <section className="py-10 border-b border-[#E5E0D5] dark:border-zinc-800 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
+          <div className="md:col-span-4">
+            <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-zinc-900 dark:text-zinc-100">
+              Bits of Me
+            </h2>
+          </div>
+          <div className="md:col-span-8 space-y-8">
+            <p className="text-[15px] sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+              Building with code, thinking in verses. I write about what I learn in tech, and sometimes I slip a little poetry into the logic.
+            </p>
+
+            <div className="grid grid-cols-3 divide-x divide-[#E5E0D5] dark:divide-zinc-800 text-center">
+              <div className="px-2">
+                <div className="font-editorial text-3xl sm:text-4xl font-semibold text-zinc-900 dark:text-zinc-100">
+                  {initialStats.posts}
+                </div>
+                <div className="mt-1 font-editorial-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
+                  Articles
+                </div>
+              </div>
+              <div className="px-2">
+                <div className="font-editorial text-3xl sm:text-4xl font-semibold text-zinc-900 dark:text-zinc-100">
+                  {initialStats.notes}
+                </div>
+                <div className="mt-1 font-editorial-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
+                  Logs
+                </div>
+              </div>
+              <div className="px-2">
+                <div className="font-editorial text-3xl sm:text-4xl font-semibold text-zinc-900 dark:text-zinc-100">
+                  {initialStats.tags}
+                </div>
+                <div className="mt-1 font-editorial-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
+                  Labels
                 </div>
               </div>
             </div>
           </div>
+        </section>
 
-          <div className="bg-zinc-50/50 dark:bg-zinc-800/50 rounded-xl p-6 
-            hover:bg-zinc-100/50 dark:hover:bg-zinc-800/50 
-            border border-zinc-200/50 dark:border-zinc-700/50
-            hover:border-zinc-300/50 dark:hover:border-zinc-600/50
-            transition-colors">
-            <h2 className="text-xl font-semibold mb-4">This blog </h2>
-            <div className="space-y-3 text-zinc-600 dark:text-zinc-400">
-              <p>is built using Next.js to record my experience in technical learning and work.</p>
-              <p>I will also share some ideas about love, life and reading.</p>
-            </div>
+        {/* This blog */}
+        <section className="py-10 border-b border-[#E5E0D5] dark:border-zinc-800 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
+          <div className="md:col-span-4">
+            <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-zinc-900 dark:text-zinc-100">
+              This blog
+            </h2>
           </div>
+          <div className="md:col-span-8">
+            <p className="text-[15px] sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+              I built this blog with Next.js to document what I learn at work and what I build on my own. I also write about love, life and reading.
+            </p>
+          </div>
+        </section>
 
-          <div className="bg-zinc-50/50 dark:bg-zinc-800/50 rounded-xl p-6 
-            hover:bg-zinc-100/50 dark:hover:bg-zinc-800/50 
-            border border-zinc-200/50 dark:border-zinc-700/50
-            hover:border-zinc-300/50 dark:hover:border-zinc-600/50
-            transition-colors">
-            <h2 className="text-xl font-semibold mb-4">Projects</h2>
-            <div className="space-y-3 text-zinc-600 dark:text-zinc-400">
-              <p>This blog is open source. If you are interested, please order Star. You can view the source code at GitHub:</p>
-              <a 
-                href="https://github.com/vivekisadev/Vivek-Blog"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 
-                  text-zinc-600 dark:text-zinc-400
-                  hover:text-zinc-800 dark:hover:text-zinc-200
-                  transition-colors"
-              >
-                <Github className="w-5 h-5" />
-                <span>vivekisadev</span>
-              </a>
-            </div>
+        {/* Projects */}
+        <section className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
+          <div className="md:col-span-4">
+            <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-zinc-900 dark:text-zinc-100">
+              Projects
+            </h2>
           </div>
-        </div>
+          <div className="md:col-span-8 flex flex-wrap items-center gap-6 text-base font-medium text-zinc-900 dark:text-zinc-100">
+            <a
+              href="https://github.com/vivekisadev/Vivek-Blog"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 border-b border-zinc-900 dark:border-zinc-100 pb-0.5 hover:text-[#DC3B26] hover:border-[#DC3B26] transition-colors"
+            >
+              <span>Vivek-Blog</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+            <a
+              href="https://github.com/vivekisadev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 border-b border-zinc-900 dark:border-zinc-100 pb-0.5 hover:text-[#DC3B26] hover:border-[#DC3B26] transition-colors"
+            >
+              <span>GitHub Repositories</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </div>
+        </section>
 
         {/* Admin panel - subtle icon at the bottom */}
-        <div className="mt-12 mb-8 flex justify-center">
+        <div className="mt-6 mb-8 flex justify-center">
           {!isAdmin && !showAdminPrompt && (
             <button
               onClick={() => setShowAdminPrompt(true)}
@@ -322,7 +262,7 @@ export function AboutContent({ initialStats }: AboutContentProps) {
                 onChange={(e) => setAdminPassword(e.target.value)}
                 placeholder="Password"
                 autoFocus
-                className="h-8 px-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 text-xs focus:outline-none focus:ring-1 focus:ring-zinc-400 w-32"
+                className="h-8 px-3 rounded-lg border border-[#DED9CD] dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 text-xs focus:outline-none focus:ring-1 focus:ring-zinc-400 w-32"
               />
               <button
                 type="submit"
@@ -333,7 +273,10 @@ export function AboutContent({ initialStats }: AboutContentProps) {
               </button>
               <button
                 type="button"
-                onClick={() => { setShowAdminPrompt(false); setAdminError("") }}
+                onClick={() => {
+                  setShowAdminPrompt(false)
+                  setAdminError("")
+                }}
                 className="text-xs text-zinc-400 hover:text-zinc-600"
               >
                 Cancel
@@ -346,13 +289,13 @@ export function AboutContent({ initialStats }: AboutContentProps) {
             <div className="flex gap-3">
               <Link
                 href="/create"
-                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 transition-colors text-sm"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#DED9CD] dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 transition-colors text-sm"
               >
                 New Content
               </Link>
               <Link
                 href="/books/edit"
-                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 transition-colors text-sm"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#DED9CD] dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 transition-colors text-sm"
               >
                 Book Editor
               </Link>

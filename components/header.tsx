@@ -3,68 +3,66 @@
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { HeaderNav } from "@/components/header-nav"
-import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { useState, useEffect } from "react"
 import { ScrollProgress } from "@/components/scroll-progress"
+import { AUTHOR_NAME } from "@/lib/seo"
 
 export function Header() {
   const pathname = usePathname()
   const isHome = pathname === "/"
   const showBackButton = !isHome
-  
+
   const [isScrolled, setIsScrolled] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
+      setIsScrolled(window.scrollY > 12)
     }
-    
-    // Check initial scroll position
+
     handleScroll()
-    
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
   return (
     <>
-      {/* Placeholder to prevent layout shift when header becomes fixed/shrinks */}
-      <div className="h-[88px] w-full shrink-0" aria-hidden="true" />
-      <div className={`fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ease-out border-b ${
-        isScrolled 
-          ? "bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md border-zinc-200/50 dark:border-zinc-800/50 shadow-sm py-3" 
-          : "bg-white/0 dark:bg-zinc-900/0 border-transparent py-6"
-      }`}>
-        <div className="max-w-5xl mx-auto px-4">
-          <header className="flex items-center justify-center gap-4 sm:gap-6 overflow-x-auto no-scrollbar whitespace-nowrap w-full">
-            {showBackButton && (
-              <Link 
-                href="/" 
-                className="w-10 h-10 flex items-center justify-center rounded-full bg-zinc-100/80 dark:bg-zinc-700/80 backdrop-blur-md backdrop-saturate-150 border border-zinc-200/50 dark:border-zinc-600/50 hover:border-zinc-300/50 dark:hover:border-zinc-500/50 shadow-[0_1px_3px_0_rgb(0,0,0,0.05)] dark:shadow-[0_1px_3px_0_rgb(0,0,0,0.2)] hover:shadow-[0_5px_15px_0_rgb(0,0,0,0.05)] dark:hover:shadow-[0_5px_15px_0_rgb(0,0,0,0.2)] text-zinc-600 dark:text-zinc-300 hover:text-zinc-800 dark:hover:text-zinc-100 transition-colors shrink-0"
+      <div className="h-[72px] w-full shrink-0" aria-hidden="true" />
+      <div
+        className={`fixed top-0 left-0 right-0 z-40 w-full transition-all duration-200 border-b ${
+          isScrolled
+            ? "bg-[#F8F6F1]/90 dark:bg-[#141413]/90 backdrop-blur-md border-[#E5E0D5] dark:border-zinc-800 py-3.5"
+            : "bg-[#F8F6F1]/80 dark:bg-[#141413]/80 border-[#E5E0D5]/80 dark:border-zinc-800/80 py-4"
+        }`}
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <header className="flex items-center justify-between gap-4 w-full">
+            <div className="flex items-center gap-3 shrink-0">
+              {showBackButton && (
+                <Link
+                  href="/"
+                  aria-label="Back to home"
+                  className="w-8 h-8 flex items-center justify-center rounded-full border border-[#E2DDD2] dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:border-zinc-400 dark:hover:border-zinc-500 transition-colors shrink-0"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                </Link>
+              )}
+
+              <Link
+                href="/"
+                aria-label={`${AUTHOR_NAME} — Home`}
+                className="flex items-center shrink-0 group"
               >
-                <ArrowLeft className="w-5 h-5" />
+                <span className="text-xl sm:text-[22px] font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 group-hover:opacity-80 transition-opacity whitespace-nowrap leading-none">
+                  Vivek<span className="text-[#FF6B00]">.</span>
+                </span>
               </Link>
-            )}
-            
-            <Link href="/" className="flex items-center gap-3 shrink-0 group mr-auto">
-              <Image
-                src="/viveklogo.jpg"
-                alt="Vivek's avatar"
-                width={40}
-                height={40}
-                className="rounded-full object-cover shrink-0 w-10 h-10 aspect-square"
-                priority={true}
-              />
-              <h1 className="hidden sm:block text-xl font-medium tracking-tight group-hover:text-zinc-700 dark:group-hover:text-zinc-300 transition-colors whitespace-nowrap shrink-0">
-                Vivek's Blog
-              </h1>
-            </Link>
-            
+            </div>
+
             <HeaderNav />
           </header>
         </div>
-        {pathname?.startsWith('/posts/') && <ScrollProgress />}
+        {pathname?.startsWith("/posts/") && <ScrollProgress />}
       </div>
     </>
   )

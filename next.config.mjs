@@ -32,9 +32,12 @@ const nextConfig = {
     optimizePackageImports: ['lucide-react'],
     scrollRestoration: true,
     optimizeServerReact: true,
+    serverActions: {
+      bodySizeLimit: '10mb',
+    },
   },
   outputFileTracingIncludes: {
-    '/api/**': ['./content/**/*'],
+    '/api/**': ['./content/**/*', './public/posters/**/*'],
     '/books/**': ['./content/books/**/*'],
     '/books': ['./content/books/**/*'],
   },

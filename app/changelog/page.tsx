@@ -14,10 +14,13 @@ export const revalidate = false
 
 export const metadata: Metadata = {
   title: 'Changelog',
-  description: "Tracking recent fixes and updates to the blog's architecture.",
+  description: "Engineering changelog and architecture updates by Vivek Verma.",
+  alternates: {
+    canonical: '/changelog',
+  },
   openGraph: {
-    title: 'Changelog | Vivek Blog',
-    description: "Tracking recent fixes and updates to the blog's architecture.",
+    title: 'Changelog | Vivek Verma',
+    description: "Engineering changelog and architecture updates by Vivek Verma.",
   },
 } 
 

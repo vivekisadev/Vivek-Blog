@@ -1,7 +1,10 @@
+import type { TitleHighlight } from "@/lib/title-highlights";
+
 export interface Post {
   id: string;
   slug: string;
   title: string;
+  titleHighlights?: TitleHighlight[];
   date: string;
   excerpt?: string;
   tags?: string[];
@@ -11,9 +14,12 @@ export interface Post {
 export interface PostMeta {
   slug: string;
   title: string;
+  titleHighlights?: TitleHighlight[];
   date: string;
   excerpt?: string;
+  coverImage?: string;
   tags: string[];
+  rawTags?: string[];
   readingTime?: number;
 }
 

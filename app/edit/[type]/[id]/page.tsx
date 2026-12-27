@@ -29,6 +29,8 @@ export default async function EditContent({ params }: { params: Promise<{ type: 
                 id: rawContent.id,
                 type: rawContent.type as 'post' | 'note',
                 title: 'title' in rawContent ? rawContent.title : undefined,
+                coverImage: 'coverImage' in rawContent ? rawContent.coverImage : undefined,
+                titleHighlights: 'titleHighlights' in rawContent ? rawContent.titleHighlights : undefined,
                 tags: 'tags' in rawContent ? rawContent.tags : undefined,
                 content: rawContent.content,
                 date: rawContent.date

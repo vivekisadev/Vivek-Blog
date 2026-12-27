@@ -1,27 +1,28 @@
 import { Feed } from 'feed';
 import fs from 'fs';
 import { getAllPosts, Post } from './posts';
+import { AUTHOR_EMAIL, AUTHOR_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from './seo';
 
 export async function generateRssFeed() {
   const posts = await getAllPosts();
-  const siteURL = 'https://jimmy-blog.vercel.app';
+  const siteURL = SITE_URL;
   const date = new Date();
 
   const author = {
-    name: 'Vivek',
-    email: 'iamvivek1602.com',
+    name: AUTHOR_NAME,
+    email: AUTHOR_EMAIL,
     link: siteURL,
   };
 
   const feed = new Feed({
-    title: 'Vivek',
-    description: 'Vivek\'s personal blog',
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
     id: siteURL,
     link: siteURL,
-    language: 'en_IN',
-    image: `${siteURL}/favicon.ico`,
-    favicon: `${siteURL}/favicon.ico`,
-    copyright: `All rights reserved ${date.getFullYear()}`,
+    language: 'en-US',
+    image: `${siteURL}/viveklogo.jpg`,
+    favicon: `${siteURL}/viveklogo.jpg`,
+    copyright: `All rights reserved ${date.getFullYear()} ${AUTHOR_NAME}`,
     updated: date,
     generator: 'Feed for Node.js',
     feedLinks: {

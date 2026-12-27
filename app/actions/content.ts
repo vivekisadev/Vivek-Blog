@@ -10,7 +10,24 @@ import rehypeStringify from 'rehype-stringify'
 import remarkGfm from 'remark-gfm'
 import prisma from '@/lib/prisma'
 import { notifySubscribers, useDatabase as useDatabaseNotifications } from '@/lib/notifications'
+import { inferPostTopics } from '@/lib/topics'
+import { parseTitleHighlights } from '@/lib/title-highlights'
+import { clearAllCache } from '@/lib/cache'
+import { clearPostsCache } from '@/app/lib/cache'
 import { revalidatePath } from 'next/cache'
+
+function invalidateBlogCaches(slug?: string) {
+  clearAllCache()
+  clearPostsCache()
+  revalidatePath('/')
+  revalidatePath('/archive')
+  revalidatePath('/notes')
+  revalidatePath('/about')
+  revalidatePath('/sitemap.xml')
+  if (slug) {
+    revalidatePath(`/posts/${slug}`)
+  }
+}
 
 function getTitleInitials(title: string) {
   const initials = title
@@ -50,15 +67,25 @@ export async function createContent(formData: FormData) {
     if (type === 'post') {
       const title = formData.get('title') as string
       const tagsStr = formData.get('tags') as string
-      const tags = tagsStr ? tagsStr.split(',').map(t => t.trim()).filter(Boolean) : []
+      const coverImage = (formData.get('coverImage') as string)?.trim() || ''
+      const titleHighlights = parseTitleHighlights(formData.get('titleHighlights'))
+      const parsedTags = tagsStr ? tagsStr.split(',').map(t => t.trim()).filter(Boolean) : []
+      const tags = parsedTags.length > 0 ? parsedTags : inferPostTopics(title, content, [], 2)
       const initials = getTitleInitials(title)
       const slug = `${date}_${initials}`.toLowerCase().replace(/[^a-z0-9]+/g, '_')
 
       if (useDatabase) {
+        const metaPrefix = [
+          coverImage ? `<!-- coverImage: ${coverImage} -->` : '',
+          titleHighlights.length > 0 ? `<!-- titleHighlights: ${JSON.stringify(titleHighlights)} -->` : '',
+        ]
+          .filter(Boolean)
+          .join('\n')
+        const dbContent = metaPrefix ? `${metaPrefix}\n\n${content}` : content
         const post = await prisma.post.create({
           data: {
             title,
-            content,
+            content: dbContent,
             tags,
             slug,
             published: true,
@@ -68,6 +95,7 @@ export async function createContent(formData: FormData) {
         
         // Notify subscribers asynchronously
         notifySubscribers('post', title, date).catch(console.error)
+        invalidateBlogCaches(post.slug || post.id.toString())
         
         return { success: true, message: `Post created in database: ${post.slug}` }
       }
@@ -82,6 +110,12 @@ export async function createContent(formData: FormData) {
       let md = `---\n`
       md += `title: "${title.replace(/"/g, '\\"')}"\n`
       md += `date: "${date}"\n`
+      if (coverImage) {
+        md += `coverImage: "${coverImage.replace(/"/g, '\\"')}"\n`
+      }
+      if (titleHighlights.length > 0) {
+        md += `titleHighlights: ${JSON.stringify(titleHighlights)}\n`
+      }
       md += `tags: ${JSON.stringify(tags)}\n`
       md += `---\n\n`
       md += content
@@ -90,6 +124,7 @@ export async function createContent(formData: FormData) {
       
       // Notify subscribers asynchronously
       notifySubscribers('post', title, date).catch(console.error)
+      invalidateBlogCaches(filename.replace(/\.md$/, ''))
 
       return { success: true, message: `Post created: ${filename}` }
     } else if (type === 'note') {
@@ -103,6 +138,7 @@ export async function createContent(formData: FormData) {
         
         // Notify subscribers asynchronously
         notifySubscribers('note', undefined, date).catch(console.error)
+        invalidateBlogCaches()
 
         return { success: true, message: `Note created in database: ${note.id}` }
       }
@@ -131,6 +167,7 @@ export async function createContent(formData: FormData) {
       
       // Notify subscribers asynchronously
       notifySubscribers('note', undefined, date).catch(console.error)
+      invalidateBlogCaches()
 
       return { success: true, message: `Note created: ${newId}.md` }
     }
@@ -187,14 +224,21 @@ export async function getRawContent(type: 'post' | 'note', id: string) {
       }
     })
     if (dbPost) {
-      return { id: dbPost.slug || dbPost.id.toString(), type: 'post', title: dbPost.title, tags: dbPost.tags?.join(', ') || '', content: dbPost.content, date: dbPost.createdAt.toISOString().split('T')[0] }
+      const coverMatch = dbPost.content.match(/<!--\s*coverImage:\s*([^\s>]+)\s*-->\s*/i)
+      const hlMatch = dbPost.content.match(/<!--\s*titleHighlights:\s*(\[[^\]]*\])\s*-->\s*/i)
+      const coverImage = coverMatch?.[1] || ''
+      const titleHighlights = hlMatch?.[1] ? parseTitleHighlights(hlMatch[1]) : []
+      const cleanContent = dbPost.content
+        .replace(/<!--\s*coverImage:\s*[^\s>]+\s*-->\s*/gi, '')
+        .replace(/<!--\s*titleHighlights:\s*\[[^\]]*\]\s*-->\s*/gi, '')
+      return { id: dbPost.slug || dbPost.id.toString(), type: 'post', title: dbPost.title, coverImage, titleHighlights, tags: dbPost.tags?.join(', ') || '', content: cleanContent, date: dbPost.createdAt.toISOString().split('T')[0] }
     }
     // 2. Try FS
     const fullPath = path.join(process.cwd(), "content/posts", `${id}.md`)
     try {
       const fileContents = await fs.readFile(fullPath, "utf8")
       const matterResult = matter(fileContents)
-      return { id, type: 'post', title: matterResult.data.title || '', tags: (matterResult.data.tags || []).join(', '), content: matterResult.content, date: matterResult.data.date || '' }
+      return { id, type: 'post', title: matterResult.data.title || '', coverImage: matterResult.data.coverImage || matterResult.data.image || '', titleHighlights: parseTitleHighlights(matterResult.data.titleHighlights), tags: (matterResult.data.tags || []).join(', '), content: matterResult.content, date: matterResult.data.date || '' }
     } catch { return null }
   } else {
     // Note
@@ -223,7 +267,10 @@ export async function updateContent(formData: FormData) {
     if (type === 'post') {
       const title = formData.get('title') as string
       const tagsStr = formData.get('tags') as string
-      const tags = tagsStr ? tagsStr.split(',').map(t => t.trim()).filter(Boolean) : []
+      const coverImage = (formData.get('coverImage') as string)?.trim() || ''
+      const titleHighlights = parseTitleHighlights(formData.get('titleHighlights'))
+      const parsedTags = tagsStr ? tagsStr.split(',').map(t => t.trim()).filter(Boolean) : []
+      const tags = parsedTags.length > 0 ? parsedTags : inferPostTopics(title, content, [], 2)
 
       // Try update DB
       const dbPost = await prisma.post.findFirst({
@@ -236,12 +283,21 @@ export async function updateContent(formData: FormData) {
       })
 
       if (dbPost) {
+        const cleanBody = content
+          .replace(/<!--\s*coverImage:\s*[^\s>]+\s*-->\s*/gi, '')
+          .replace(/<!--\s*titleHighlights:\s*\[[^\]]*\]\s*-->\s*/gi, '')
+        const metaPrefix = [
+          coverImage ? `<!-- coverImage: ${coverImage} -->` : '',
+          titleHighlights.length > 0 ? `<!-- titleHighlights: ${JSON.stringify(titleHighlights)} -->` : '',
+        ]
+          .filter(Boolean)
+          .join('\n')
+        const dbContent = metaPrefix ? `${metaPrefix}\n\n${cleanBody}` : cleanBody
         await prisma.post.update({
           where: { id: dbPost.id },
-          data: { title, content, tags, createdAt: new Date(date) }
+          data: { title, content: dbContent, tags, createdAt: new Date(date) }
         })
-        revalidatePath('/')
-        revalidatePath(`/posts/${dbPost.slug}`)
+        invalidateBlogCaches(dbPost.slug)
         revalidatePath(`/posts/${dbPost.id}`)
         return { success: true, message: `Post updated in DB: ${id}` }
       }
@@ -251,10 +307,17 @@ export async function updateContent(formData: FormData) {
       let md = `---\n`
       md += `title: "${title.replace(/"/g, '\\"')}"\n`
       md += `date: "${date}"\n`
+      if (coverImage) {
+        md += `coverImage: "${coverImage.replace(/"/g, '\\"')}"\n`
+      }
+      if (titleHighlights.length > 0) {
+        md += `titleHighlights: ${JSON.stringify(titleHighlights)}\n`
+      }
       md += `tags: ${JSON.stringify(tags)}\n`
       md += `---\n\n`
       md += content
       await fs.writeFile(path.join(postsDir, `${id}.md`), md, 'utf-8')
+      invalidateBlogCaches(id)
       return { success: true, message: `Post updated in FS: ${id}` }
 
     } else if (type === 'note') {
@@ -264,8 +327,7 @@ export async function updateContent(formData: FormData) {
           where: { id: dbNote.id },
           data: { content, createdAt: new Date(date) }
         })
-        revalidatePath('/')
-        revalidatePath('/notes')
+        invalidateBlogCaches()
         return { success: true, message: `Note updated in DB: ${id}` }
       }
 
@@ -275,6 +337,7 @@ export async function updateContent(formData: FormData) {
       md += `---\n\n`
       md += content
       await fs.writeFile(path.join(notesDir, `${id}.md`), md, 'utf-8')
+      invalidateBlogCaches()
       return { success: true, message: `Note updated in FS: ${id}` }
     }
     return { success: false, message: 'Invalid type' }
@@ -301,8 +364,7 @@ export async function deleteContent(id: string, type: 'post' | 'note') {
           await prisma.viewCount.deleteMany({ where: { slug: dbPost.slug } })
           await prisma.likeCount.deleteMany({ where: { slug: dbPost.slug } })
         } catch (e) {} 
-        revalidatePath('/')
-        revalidatePath(`/posts/${dbPost.slug}`)
+        invalidateBlogCaches(dbPost.slug)
         revalidatePath(`/posts/${dbPost.id}`)
         return { success: true, message: `Post deleted from DB: ${id}` }
       }
@@ -311,8 +373,7 @@ export async function deleteContent(id: string, type: 'post' | 'note') {
       const fullPath = path.join(process.cwd(), "content/posts", `${id}.md`)
       try {
         await fs.unlink(fullPath)
-        revalidatePath('/')
-        revalidatePath(`/posts/${id}`)
+        invalidateBlogCaches(id)
         return { success: true, message: `Post deleted from FS` }
       } catch (e) {
         return { success: false, message: `Post not found` }
@@ -322,16 +383,14 @@ export async function deleteContent(id: string, type: 'post' | 'note') {
       const dbNote = await prisma.note.findFirst({ where: { id: isNaN(parseInt(id)) ? -1 : parseInt(id) } })
       if (dbNote) {
         await prisma.note.delete({ where: { id: dbNote.id } })
-        revalidatePath('/')
-        revalidatePath('/notes')
+        invalidateBlogCaches()
         return { success: true, message: `Note deleted from DB: ${id}` }
       }
       
       const fullPath = path.join(process.cwd(), "content/notes", `${id}.md`)
       try {
         await fs.unlink(fullPath)
-        revalidatePath('/')
-        revalidatePath('/notes')
+        invalidateBlogCaches()
         return { success: true, message: `Note deleted from FS` }
       } catch (e) {
         return { success: false, message: `Note not found` }

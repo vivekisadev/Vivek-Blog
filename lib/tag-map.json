@@ -1,0 +1,14 @@
+{
+"security":["frontend security","cybersecurity","security","web security","privacy","authentication","auth","cyber security"],
+"rewards":["funds","funding","prizes","rewards","hackathon","finance","market","bounties","grants","awards","startup"],
+"hardware":["hardware","hardware comps","hardware components","ram","cpu","gpu","memory","pc"],
+"performance":["performance","speed","optimization","latency","benchmark","web vitals"],
+"ai":["ai","llm","llms","agents","ai agents","machine learning","learning","agents learning","deep learning","ml","artificial intelligence","genai","nlp"],
+"algorithms":["dsa","algorithms","algorithm","data structures","leetcode","competitive programming","problem solving"],
+"automation":["automation","software automation","devops","ci cd","testing","workflows","robotics","github actions"],
+"architecture":["architecture","market architecture","software architecture","system design","cloudflare","cloud","cdn","networking","infrastructure","distributed systems"],
+"backend":["backend","back end","database","databases","sql","node js","nodejs","api","apis","servers","docker"],
+"frontend":["frontend","front end","web","css","react","react js","reactjs","html","next js","nextjs","design","ui","ux","web development"],
+"dev-life":["dev life","devlife","developer life","memes","meme","life","career","productivity","personal","logs","notes"],
+"dev":["dev","developer","engineering","javascript","js","typescript","ts","software engineering","coding","git","github","programming","development","software"]
+}

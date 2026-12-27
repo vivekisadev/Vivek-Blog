@@ -6,6 +6,14 @@
   .text-balance {
     text-wrap: balance;
   }
+
+  .font-editorial {
+    font-family: var(--font-serif), Georgia, Cambria, "Times New Roman", serif;
+  }
+
+  .font-editorial-mono {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
   
   .no-scrollbar::-webkit-scrollbar {
     display: none;

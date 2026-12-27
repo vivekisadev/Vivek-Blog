@@ -27,7 +27,7 @@ function UserHoverCard({ children }: { children: React.ReactNode }) {
               Software Engineer building things for the web. Love, code, and write.
             </p>
             <div className="flex items-center pt-2 gap-3 text-zinc-500 dark:text-zinc-400">
-              <a href="https://thisisvivek.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-100" title="Portfolio">
+              <a href="https://thisisvivek.in" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-100" title="Portfolio">
                 <LinkIcon className="w-4 h-4" />
               </a>
               <a href="https://github.com/vivekisadev" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-100" title="GitHub">
@@ -149,40 +149,54 @@ export function NoteCard({ note, isLast }: { note: Note; isLast?: boolean }) {
   }, [note.content])
 
   return (
-    <div className="group relative pb-6">
+    <div id={`note-${note.id}`} className="group relative pb-8">
       {!isLast && (
-        <div className="absolute left-5 top-0 w-px bottom-[-12px] bg-zinc-200 dark:bg-zinc-700" />
+        <div className="absolute left-6 top-12 w-px bottom-[-8px] bg-[#D8D3C8] dark:bg-zinc-800" />
       )}
-      
 
-      <div className="relative flex items-stretch gap-3">
+      <div className="relative flex items-start gap-4 sm:gap-5">
         <UserHoverCard>
           <Link href="/about" className="relative cursor-pointer shrink-0">
             <img
               src="/viveklogo.jpg"
-              alt="Vivek's avatar"
-              className="w-10 h-10 rounded-full object-cover border-[1px] border-zinc-100 dark:border-zinc-800 shadow-sm hover:ring-2 hover:ring-zinc-200 dark:hover:ring-zinc-700 transition-all"
+              alt="Vivek Verma"
+              className="w-12 h-12 rounded-full object-cover grayscale contrast-125 border border-[#D8D3C8] dark:border-zinc-700 bg-[#F8F6F1] shadow-sm hover:ring-2 hover:ring-zinc-300 dark:hover:ring-zinc-600 transition-all"
             />
           </Link>
         </UserHoverCard>
-        
 
-        <div className="flex-1 -mt-1">
-          <div className="flex items-baseline gap-2">
-            <UserHoverCard>
-              <Link href="/about" className="text-sm font-medium text-zinc-800 dark:text-zinc-200 hover:underline decoration-zinc-400 underline-offset-2">
-                Vivek
-              </Link>
-            </UserHoverCard>
-            <time className="text-xs text-zinc-400 dark:text-zinc-500 font-mono tabular-nums">
-              {format(new Date(note.date), "yyyy/MM/dd")}
-            </time>
-            <AdminControls type="note" id={note.id} />
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-baseline gap-2.5 flex-wrap">
+              <UserHoverCard>
+                <Link
+                  href="/about"
+                  className="font-editorial text-lg font-semibold text-zinc-900 dark:text-zinc-100 hover:underline decoration-zinc-400 underline-offset-2"
+                >
+                  Vivek
+                </Link>
+              </UserHoverCard>
+              <time
+                dateTime={new Date(note.date).toISOString()}
+                className="font-editorial-mono text-[11px] uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400 tabular-nums"
+              >
+                {format(new Date(note.date), "MMM dd, yyyy")}
+              </time>
+              <AdminControls type="note" id={note.id} />
+            </div>
+
+            <a
+              href={`#note-${note.id}`}
+              aria-label="Link to note"
+              className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors p-1"
+            >
+              <LinkIcon className="w-4 h-4" />
+            </a>
           </div>
-          
-          <div 
+
+          <div
             ref={contentRef}
-            className="mt-1 text-sm sm:text-[15px] leading-relaxed text-zinc-800 dark:text-zinc-200 prose prose-sm prose-zinc dark:prose-invert max-w-none [&>p]:m-0 [&>p]:mb-2 [&>p]:text-sm sm:[&>p]:text-[15px] [&>img]:rounded-xl [&>img]:my-2 [&>img]:max-w-full [&>img]:h-auto [&>img]:cursor-zoom-in"
+            className="mt-2 text-sm sm:text-[15px] leading-relaxed text-zinc-800 dark:text-zinc-200 prose prose-sm prose-zinc dark:prose-invert max-w-none prose-headings:font-editorial prose-headings:tracking-tight prose-code:font-editorial-mono [&>p]:m-0 [&>p]:mb-2.5 [&>img]:rounded-xl [&>img]:my-3 [&>img]:max-w-full [&>img]:h-auto [&>img]:cursor-zoom-in"
             dangerouslySetInnerHTML={{ __html: note.content }}
           />
         </div>

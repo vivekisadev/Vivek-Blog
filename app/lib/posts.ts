@@ -17,6 +17,8 @@ const prettyCodeOptions: any = {
 }
 import { Metadata } from "next"
 import prisma from "@/lib/prisma"
+import { AUTHOR_NAME, SITE_NAME, SITE_URL } from "@/lib/seo"
+import { parseTitleHighlights, type TitleHighlight } from "@/lib/title-highlights"
 
 export function calculateReadingTime(html: string): number {
   const plainText = html.replace(/<[^>]+>/g, ' ')
@@ -46,6 +48,8 @@ try {
 export interface PostData {
   id: string
   title: string
+  titleHighlights?: TitleHighlight[]
+  coverImage?: string
   date: string
   contentHtml: string
   tags?: string[]
@@ -153,6 +157,12 @@ export async function getPostById(id: string) {
       return {
         id,
         title: matterResult.data.title || "No Title",
+        titleHighlights: parseTitleHighlights(matterResult.data.titleHighlights),
+        coverImage:
+          matterResult.data.coverImage ||
+          matterResult.data.image ||
+          matterResult.data.thumbnail ||
+          undefined,
         date: matterResult.data.date || new Date().toISOString(),
         contentHtml,
         tags: matterResult.data.tags || [],
@@ -203,9 +213,16 @@ export async function getPostById(id: string) {
           .process(dbPost.content)
       const contentHtml = processedContent.toString()
 
+      const hlMatch = dbPost.content.match(/<!--\s*titleHighlights:\s*(\[[^\]]*\])\s*-->/i)
+      const coverMatch = dbPost.content.match(/<!--\s*coverImage:\s*([^\s>]+)\s*-->/i)
+      const titleHighlights = hlMatch?.[1] ? parseTitleHighlights(hlMatch[1]) : []
+      const coverImage = coverMatch?.[1] || undefined
+
       return {
         id: dbPost.slug || dbPost.id.toString(),
         title: dbPost.title,
+        titleHighlights,
+        coverImage,
         date: dbPost.createdAt.toISOString(),
         contentHtml,
         tags: dbPost.tags || [],
@@ -290,38 +307,72 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
     }
   }
 
-  const description = post.contentHtml.replace(/<[^>]*>/g, '').slice(0, 200)
-  const url = `https://blogsbyvivek.vercel.app/posts/${resolvedParams.id}`
+  const rawText = post.contentHtml.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
+  const description = post.excerpt
+    ? post.excerpt.slice(0, 160)
+    : `${rawText.slice(0, 155)}${rawText.length > 155 ? '...' : ''}`
+  const url = `${SITE_URL}/posts/${resolvedParams.id}`
+  const ogParams = new URLSearchParams({
+    title: post.title,
+    date: new Date(post.date).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    }),
+    readingTime: String(post.readingTime || 1),
+  })
+  if (post.tags && post.tags.length > 0) {
+    ogParams.set('tags', post.tags.join(','))
+  }
+  if (post.coverImage && !post.coverImage.startsWith('data:')) {
+    ogParams.set('cover', post.coverImage)
+  }
+  if (post.titleHighlights && post.titleHighlights.length > 0) {
+    ogParams.set('highlights', JSON.stringify(post.titleHighlights))
+  }
+  if (description) {
+    ogParams.set('excerpt', description.slice(0, 140))
+  }
+  ogParams.set('slug', resolvedParams.id)
+  const ogImageUrl = `${SITE_URL}/api/og.png?${ogParams.toString()}`
 
   return {
     title: post.title,
-    description,
-    keywords: post.tags,
+    description: `${description} — Posted by ${AUTHOR_NAME}.`,
+    keywords: [AUTHOR_NAME, `${AUTHOR_NAME} blog`, post.title, ...(post.tags || [])],
+    authors: [{ name: AUTHOR_NAME, url: `${SITE_URL}/about` }],
+    creator: AUTHOR_NAME,
+    publisher: AUTHOR_NAME,
+    alternates: {
+      canonical: url,
+    },
     openGraph: {
-      title: post.title,
-      description,
+      title: `${post.title} | ${AUTHOR_NAME}`,
+      description: `${description} — Posted by ${AUTHOR_NAME}.`,
       type: 'article',
-      publishedTime: post.date,
-      authors: ['Vivek'],
+      publishedTime: new Date(post.date).toISOString(),
+      modifiedTime: new Date(post.date).toISOString(),
+      authors: [AUTHOR_NAME],
       tags: post.tags,
       url,
-      siteName: 'Vivek Blog',
-      locale: 'en',
+      siteName: SITE_NAME,
+      locale: 'en_US',
       images: [
         {
-          url: `https://blogsbyvivek.vercel.app/api/og.png?title=${encodeURIComponent(post.title)}&date=${encodeURIComponent(new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }))}&readingTime=${post.readingTime || 1}`,
+          url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: post.title,
+          alt: `${post.title} — Posted by ${AUTHOR_NAME}`,
           type: 'image/png',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.title,
-      description,
-      images: [`https://blogsbyvivek.vercel.app/api/og.png?title=${encodeURIComponent(post.title)}&date=${encodeURIComponent(new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }))}&readingTime=${post.readingTime || 1}`],
+      title: `${post.title} | ${AUTHOR_NAME}`,
+      description: `${description} — Posted by ${AUTHOR_NAME}.`,
+      creator: '@vivekisadev',
+      images: [ogImageUrl],
     },
   }
 }

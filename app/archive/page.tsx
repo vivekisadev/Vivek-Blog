@@ -5,10 +5,13 @@ import { getPostsByYearAction, getAllTagsAction } from "@/app/actions/posts"
 
 export const metadata: Metadata = {
   title: 'Archive',
-  description: 'Stuff you might find interesting about Vivek',
+  description: 'Complete archive of all blog posts and articles written by Vivek Verma.',
+  alternates: {
+    canonical: '/archive',
+  },
   openGraph: {
-    title: 'Archive | Vivek Blog',
-    description: 'Stuff you might find interesting about Vivek',
+    title: 'Archive | Vivek Verma',
+    description: 'Complete archive of all blog posts and articles written by Vivek Verma.',
   },
 }
 

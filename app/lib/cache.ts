@@ -170,6 +170,10 @@ export async function getPostsByYear(tag?: string | null) {
   return filteredPostsByYear
 }
 
+export function clearPostsCache() {
+  cache = null
+}
+
 // 预加载数据
 export async function preloadData() {
   try {

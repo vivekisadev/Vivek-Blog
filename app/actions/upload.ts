@@ -2,6 +2,39 @@
 
 import fs from 'fs/promises'
 import path from 'path'
+import prisma from '@/lib/prisma'
+
+async function saveImageToDb(file: File, buffer: Buffer) {
+  const mimeType = file.type || 'image/jpeg'
+  const dataUrl = `data:${mimeType};base64,${buffer.toString('base64')}`
+
+  try {
+    const record = await prisma.simulation.create({
+      data: {
+        name: `img:${file.name}`,
+        content: dataUrl,
+      },
+    })
+    return {
+      success: true,
+      url: `/api/images/${record.id}`,
+      message: 'Image uploaded successfully',
+    }
+  } catch {
+    // Final fallback if DB is unavailable: return inline data URL for reasonably sized images
+    if (buffer.byteLength <= 1_500_000) {
+      return {
+        success: true,
+        url: dataUrl,
+        message: 'Image uploaded (inline fallback)',
+      }
+    }
+    return {
+      success: false,
+      message: 'Unable to store image: read-only filesystem and database unavailable.',
+    }
+  }
+}
 
 export async function uploadImage(formData: FormData) {
   const file = formData.get('image') as File
@@ -12,57 +45,36 @@ export async function uploadImage(formData: FormData) {
   const bytes = await file.arrayBuffer()
   const buffer = Buffer.from(bytes)
 
-  // Check if we are on Vercel or in production (read-only filesystem)
-  const isReadOnly = process.env.VERCEL === '1' || process.env.NODE_ENV === 'production'
-
-  if (isReadOnly) {
-    // Fallback: Return as data URL if small enough, or just error with instruction
-    // Note: Data URLs are not great for large images, but it's a way to "make it work"
-    // without external storage setup.
-    if (file.size < 500000) { // 500KB limit for data URL
-      const base64 = buffer.toString('base64')
-      const dataUrl = `data:${file.type};base64,${base64}`
-      return {
-        success: true,
-        url: dataUrl,
-        message: 'Image uploaded as data URL (Fallback)'
-      }
-    }
-
-    return { 
-      success: false, 
-      message: 'Server file system is read-only. For production, please configure Vercel Blob or an external storage service. (Image too large for fallback)' 
-    }
+  // On Vercel, filesystem is read-only — save directly to DB
+  if (process.env.VERCEL === '1') {
+    return await saveImageToDb(file, buffer)
   }
 
-  // Ensure public/images directory exists
-  const imagesDir = path.join(process.cwd(), 'public', 'images')
+  // Try saving to local public/images first
   try {
-    await fs.access(imagesDir)
-  } catch {
-    await fs.mkdir(imagesDir, { recursive: true })
-  }
+    const imagesDir = path.join(process.cwd(), 'public', 'images')
+    try {
+      await fs.access(imagesDir)
+    } catch {
+      await fs.mkdir(imagesDir, { recursive: true })
+    }
 
-  // Create a safe unique filename
-  const filename = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}`
-  const filePath = path.join(imagesDir, filename)
+    const filename = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}`
+    const filePath = path.join(imagesDir, filename)
 
-  try {
     await fs.writeFile(filePath, buffer)
-    return { 
-      success: true, 
+    return {
+      success: true,
       url: `/images/${filename}`,
-      message: 'Image uploaded successfully' 
+      message: 'Image uploaded successfully',
     }
   } catch (err: any) {
-    if (err?.code === 'EROFS') {
-      return { success: false, message: 'Server file system is read-only. Please use a writable storage service.' }
+    if (err?.code === 'EROFS' || err?.code === 'EACCES' || /read-only/i.test(err?.message || '')) {
+      return await saveImageToDb(file, buffer)
     }
     return { success: false, message: 'Failed to save image: ' + err.message }
   }
 }
-
-import prisma from '@/lib/prisma'
 
 export async function uploadSimulationToDb(formData: FormData) {
   const file = formData.get('file') as File
@@ -78,12 +90,12 @@ export async function uploadSimulationToDb(formData: FormData) {
       data: {
         name: file.name,
         content: content,
-      }
+      },
     })
     return {
       success: true,
       id: simulation.id,
-      message: 'Simulation uploaded to DB successfully'
+      message: 'Simulation uploaded to DB successfully',
     }
   } catch (err: any) {
     return { success: false, message: 'Failed to save simulation to DB: ' + err.message }

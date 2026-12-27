@@ -9,10 +9,13 @@ export const dynamic = 'force-static'
 export const revalidate = false 
 export const metadata: Metadata = {
   title: 'About',
-  description: "Vivek's Personal Introduction and Contact Information",
+  description: "About Vivek Verma — Software Engineer, Writer, and Creator of Vivek Verma's Blog.",
+  alternates: {
+    canonical: '/about',
+  },
   openGraph: {
-    title: 'About | Vivek Blog',
-    description: "Vivek's Personal Introduction and Contact Information",
+    title: 'About | Vivek Verma',
+    description: "About Vivek Verma — Software Engineer, Writer, and Creator of Vivek Verma's Blog.",
   },
 } 
 
