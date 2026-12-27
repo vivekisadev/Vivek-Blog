@@ -37,7 +37,8 @@ const nextConfig = {
     },
   },
   outputFileTracingIncludes: {
-    '/api/**': ['./content/**/*', './public/posters/**/*'],
+    '/api/**': ['./content/**/*', './public/posters/**/*', './public/viveklogo.jpg', './public/headers/**/*'],
+    '/og/**': ['./content/**/*', './public/posters/**/*', './public/viveklogo.jpg', './public/headers/**/*'],
     '/books/**': ['./content/books/**/*'],
     '/books': ['./content/books/**/*'],
   },

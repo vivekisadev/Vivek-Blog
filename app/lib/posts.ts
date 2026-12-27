@@ -316,7 +316,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
     ? post.excerpt.slice(0, 160)
     : `${rawText.slice(0, 155)}${rawText.length > 155 ? '...' : ''}`
   const url = `${SITE_URL}/posts/${resolvedParams.id}`
-  const ogImageUrl = `${SITE_URL}/og/${encodeURIComponent(resolvedParams.id)}.jpg`
+  const ogImageUrl = `${SITE_URL}/og/${encodeURIComponent(resolvedParams.id)}.jpg?v=2`
 
   return {
     title: post.title,

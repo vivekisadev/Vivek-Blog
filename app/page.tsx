@@ -6,7 +6,7 @@ import Loading from '@/app/loading'
 import prisma from "@/lib/prisma"
 import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL, getBlogListJsonLd } from "@/lib/seo"
 
-const defaultOgImage = `${SITE_URL}/og/home.jpg`
+const defaultOgImage = `${SITE_URL}/og/home.jpg?v=2`
 
 export const metadata: Metadata = {
   title: `${SITE_NAME} — Engineering & Notes`,

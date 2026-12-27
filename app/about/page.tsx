@@ -9,7 +9,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo"
 
 export const dynamic = 'force-static'
 export const revalidate = false 
-const aboutOgImage = `${SITE_URL}/og/about.jpg`
+const aboutOgImage = `${SITE_URL}/og/about.jpg?v=2`
 
 export const metadata: Metadata = {
   title: 'About',

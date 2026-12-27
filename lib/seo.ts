@@ -108,7 +108,7 @@ export function getBlogPostingJsonLd(post: {
 }) {
   const url = `${SITE_URL}/posts/${post.id}`
   const description = post.description || post.excerpt || `${post.title} — Posted by ${AUTHOR_NAME}`
-  const ogImage = `${SITE_URL}/og/${encodeURIComponent(post.id)}.jpg`
+  const ogImage = `${SITE_URL}/og/${encodeURIComponent(post.id)}.jpg?v=2`
 
   return {
     "@context": "https://schema.org",

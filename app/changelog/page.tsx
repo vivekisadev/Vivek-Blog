@@ -14,7 +14,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo"
 export const dynamic = 'force-static'
 export const revalidate = false 
 
-const changelogOgImage = `${SITE_URL}/og/changelog.jpg`
+const changelogOgImage = `${SITE_URL}/og/changelog.jpg?v=2`
 
 export const metadata: Metadata = {
   title: 'Changelog',

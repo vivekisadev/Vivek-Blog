@@ -54,7 +54,7 @@ export function LikeShareButtons({
 
   const ogImageUrl = useMemo(() => {
     if (id) {
-      return `/og/${encodeURIComponent(id)}.jpg`
+      return `/og/${encodeURIComponent(id)}.jpg?v=2`
     }
     const params = new URLSearchParams({ title })
     if (cleanExcerpt) params.set("excerpt", cleanExcerpt)
@@ -84,8 +84,16 @@ export function LikeShareButtons({
   }
 
   const shareToTwitter = () => {
+    let twitterShareUrl = postUrl
+    try {
+      const parsed = new URL(postUrl)
+      parsed.searchParams.set("x", "2")
+      twitterShareUrl = parsed.toString()
+    } catch {
+      // Fallback if postUrl is relative or unavailable
+    }
     window.open(
-      `https://twitter.com/intent/tweet?url=${encodeURIComponent(postUrl)}&text=${encodeURIComponent(title)}`,
+      `https://twitter.com/intent/tweet?url=${encodeURIComponent(twitterShareUrl)}&text=${encodeURIComponent(title)}`,
       "_blank"
     )
   }

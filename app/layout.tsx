@@ -81,8 +81,8 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     images: [
       {
-        url: `${SITE_URL}/og/home.jpg`,
-        secureUrl: `${SITE_URL}/og/home.jpg`,
+        url: `${SITE_URL}/og/home.jpg?v=2`,
+        secureUrl: `${SITE_URL}/og/home.jpg?v=2`,
         width: 1800,
         height: 945,
         alt: SITE_NAME,
@@ -96,7 +96,7 @@ export const metadata: Metadata = {
     creator: '@vivekisadev',
     title: `${SITE_NAME} — Engineering & Notes`,
     description: SITE_DESCRIPTION,
-    images: [`${SITE_URL}/og/home.jpg`],
+    images: [`${SITE_URL}/og/home.jpg?v=2`],
   },
   icons: {
     icon: '/icon',

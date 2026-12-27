@@ -6,7 +6,7 @@ import { Footer } from "@/components/footer"
 import { LogsHeroIllustration } from "@/components/editorial-illustrations"
 import { SITE_NAME, SITE_URL } from "@/lib/seo"
 
-const notesOgImage = `${SITE_URL}/og/notes.jpg`
+const notesOgImage = `${SITE_URL}/og/notes.jpg?v=2`
 
 export const metadata: Metadata = {
   title: "My Logs",

@@ -5,7 +5,7 @@ import { getPostsByYearAction, getAllTagsAction } from "@/app/actions/posts"
 
 import { SITE_NAME, SITE_URL } from "@/lib/seo"
 
-const archiveOgImage = `${SITE_URL}/og/archive.jpg`
+const archiveOgImage = `${SITE_URL}/og/archive.jpg?v=2`
 
 export const metadata: Metadata = {
   title: 'Archive',
