@@ -1,14 +1,33 @@
-import { ImageResponse } from "@vercel/og"
+import React from "react"
+import fs from "fs/promises"
+import path from "path"
+import sharp from "sharp"
+import { ImageResponse } from "next/og"
 import { NextRequest } from "next/server"
+import prisma from "@/lib/prisma"
 import { resolvePosterFromTags } from "@/lib/poster-resolver"
 import { parseTitleHighlights, type TitleHighlight } from "@/lib/title-highlights"
 
-export const runtime = "edge"
+export const runtime = "nodejs"
 
 interface StyledWord {
   word: string
   color?: string
   italic?: boolean
+}
+
+function sanitizePlainText(input: string, maxLen: number): string {
+  const cleaned = input
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/[#*`~_>]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+
+  if (cleaned.length <= maxLen) return cleaned
+  return `${cleaned.slice(0, maxLen - 1).trimEnd()}…`
 }
 
 function buildStyledWords(title: string, highlights: TitleHighlight[]): StyledWord[] {
@@ -63,20 +82,110 @@ function buildStyledWords(title: string, highlights: TitleHighlight[]): StyledWo
   return out
 }
 
-async function loadGoogleFont(family: string, weight: number, italic: boolean) {
+const fontCache = new Map<string, ArrayBuffer>()
+
+async function loadGoogleFont(
+  family: string,
+  weight: number,
+  italic: boolean
+): Promise<ArrayBuffer | null> {
+  const cacheKey = `${family}:${weight}:${italic ? "i" : "n"}`
+  const cached = fontCache.get(cacheKey)
+  if (cached) return cached
+
   try {
     const spec = italic ? `ital,wght@1,${weight}` : `wght@${weight}`
     const cssUrl = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}:${spec}&display=swap`
     const css = await fetch(cssUrl, {
       headers: {
+        // Older Safari UA guarantees TTF/WOFF1 instead of WOFF2 (Satori requires TTF/OTF/WOFF1)
         "User-Agent":
           "Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_8; de-at) AppleWebKit/533.21.1 (KHTML, like Gecko) Version/5.0.5 Safari/533.21.1",
       },
     }).then((r) => r.text())
 
-    const match = css.match(/src:\s*url\(([^)]+)\)\s*format\(['"](?:opentype|truetype|woff)['"]\)/)
+    const match =
+      css.match(/src:\s*url\(([^)]+)\)\s*format\(['"](?:opentype|truetype|woff)['"]\)/) ||
+      css.match(/src:\s*url\((https:\/\/[^)]+\.(?:ttf|otf|woff))\)/i)
     if (!match?.[1]) return null
-    return await fetch(match[1]).then((r) => r.arrayBuffer())
+
+    const fontUrl = match[1].replace(/^['"]|['"]$/g, "")
+    const buf = await fetch(fontUrl).then((r) => r.arrayBuffer())
+    if (buf.byteLength > 0) {
+      fontCache.set(cacheKey, buf)
+      return buf
+    }
+    return null
+  } catch {
+    return null
+  }
+}
+
+async function resolveImageBuffer(source: string): Promise<Buffer | null> {
+  if (!source) return null
+
+  try {
+    if (source.startsWith("data:")) {
+      const match = source.match(/^data:[^;]+;base64,(.+)$/)
+      if (!match?.[1]) return null
+      return Buffer.from(match[1], "base64")
+    }
+
+    if (source.startsWith("/api/images/")) {
+      const id = source.replace("/api/images/", "").split("?")[0].trim()
+      if (!id) return null
+      const record = await prisma.simulation.findUnique({ where: { id } })
+      if (!record?.content) return null
+      const match = record.content.match(/^data:[^;]+;base64,(.+)$/)
+      if (!match?.[1]) return null
+      return Buffer.from(match[1], "base64")
+    }
+
+    if (source.startsWith("/")) {
+      const cleanRel = decodeURIComponent(source.split("?")[0]).replace(/^\/+/, "")
+      const filePath = path.join(process.cwd(), "public", cleanRel)
+      return await fs.readFile(filePath)
+    }
+
+    if (source.startsWith("http://") || source.startsWith("https://")) {
+      const controller = new AbortController()
+      const timer = setTimeout(() => controller.abort(), 5000)
+      try {
+        const res = await fetch(source, { signal: controller.signal })
+        if (!res.ok) return null
+        return Buffer.from(await res.arrayBuffer())
+      } finally {
+        clearTimeout(timer)
+      }
+    }
+  } catch {
+    return null
+  }
+
+  return null
+}
+
+async function toPngDataUri(
+  source: string,
+  width: number,
+  height: number,
+  fit: "contain" | "cover"
+): Promise<string | null> {
+  const rawBuffer = await resolveImageBuffer(source)
+  if (!rawBuffer) return null
+
+  try {
+    const pngBuffer = await sharp(rawBuffer)
+      .resize({
+        width,
+        height,
+        fit: fit === "cover" ? "cover" : "inside",
+        withoutEnlargement: fit !== "cover",
+      })
+      .png({ quality: 90, compressionLevel: 8 })
+      .toBuffer()
+
+    return `data:image/png;base64,${pngBuffer.toString("base64")}`
   } catch {
     return null
   }
@@ -86,21 +195,52 @@ export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url)
 
-    const title = (searchParams.get("title") || "The art of building less.").slice(0, 110)
-    const excerpt = (
+    const rawTitle = searchParams.get("title") || "Writing on software, AI & building less."
+    const title = sanitizePlainText(rawTitle, 110)
+    const rawExcerpt =
       searchParams.get("excerpt") ||
       "Engineering notes, deep dives, and essays by Vivek Verma."
-    ).slice(0, 145)
-    const date = searchParams.get("date") || ""
-    const readingTime = searchParams.get("readingTime") || "3"
+    const excerpt = sanitizePlainText(rawExcerpt, 145)
+    const date = (searchParams.get("date") || "").trim()
+    const readingTime = (searchParams.get("readingTime") || "").trim()
     const slug = (searchParams.get("slug") || "").trim()
     const tagsParam = searchParams.get("tags") || ""
-    const tags = tagsParam
+    let tags = tagsParam
       .split(",")
       .map((t) => t.trim())
       .filter(Boolean)
-    const coverParam = searchParams.get("cover")?.trim() || ""
-    const highlights = parseTitleHighlights(searchParams.get("highlights"))
+    let coverSource = searchParams.get("cover")?.trim() || ""
+    let highlights = parseTitleHighlights(searchParams.get("highlights"))
+
+    // If a DB post has an inline data: coverImage (omitted from query string) or missing metadata, recover by slug
+    if (slug && (!coverSource || (highlights.length === 0 && !searchParams.get("highlights")))) {
+      try {
+        const dbPost = await prisma.post.findFirst({
+          where: {
+            OR: [
+              { slug },
+              { id: Number.isNaN(Number.parseInt(slug, 10)) ? -1 : Number.parseInt(slug, 10) },
+            ],
+          },
+          select: { content: true, tags: true },
+        })
+        if (dbPost) {
+          if (!coverSource) {
+            const coverMatch = dbPost.content.match(/<!--\s*coverImage:\s*([^\s>]+)\s*-->/i)
+            if (coverMatch?.[1]) coverSource = coverMatch[1]
+          }
+          if (highlights.length === 0) {
+            const hlMatch = dbPost.content.match(/<!--\s*titleHighlights:\s*(\[[^\]]*\])\s*-->/i)
+            if (hlMatch?.[1]) highlights = parseTitleHighlights(hlMatch[1])
+          }
+          if (tags.length === 0 && dbPost.tags?.length) {
+            tags = dbPost.tags
+          }
+        }
+      } catch {
+        // Ignore DB lookup fallback errors
+      }
+    }
 
     const primaryTag = (tags[0] || "ESSAY").toUpperCase()
     const styledWords = buildStyledWords(title, highlights)
@@ -108,42 +248,55 @@ export async function GET(req: NextRequest) {
       ? `blogs.thisisvivek.in/posts/${slug}`
       : "blogs.thisisvivek.in"
 
-    let visualUrl = ""
-    if (coverParam) {
-      visualUrl = coverParam.startsWith("/")
-        ? new URL(coverParam, req.url).toString()
-        : coverParam
-    } else {
-      const posterPath = resolvePosterFromTags(tags, title)
-      visualUrl = new URL(posterPath, req.url).toString()
-    }
+    const fallbackPosterPath = resolvePosterFromTags(tags, title, excerpt)
 
-    const avatarUrl = new URL("/viveklogo.jpg", req.url).toString()
-
-    const [serifRegular, serifItalic] = await Promise.all([
+    const [
+      primaryVisualDataUri,
+      avatarDataUri,
+      serifRegular,
+      serifItalic,
+      sansMedium,
+      sansSemiBold,
+      sansExtraBold,
+    ] = await Promise.all([
+      toPngDataUri(coverSource || fallbackPosterPath, 760, 500, "contain"),
+      toPngDataUri("/viveklogo.jpg", 96, 96, "cover"),
       loadGoogleFont("Newsreader", 500, false),
       loadGoogleFont("Newsreader", 400, true),
+      loadGoogleFont("Inter", 500, false),
+      loadGoogleFont("Inter", 600, false),
+      loadGoogleFont("Inter", 800, false),
     ])
+
+    const visualDataUri =
+      primaryVisualDataUri ||
+      (coverSource ? await toPngDataUri(fallbackPosterPath, 760, 500, "contain") : null) ||
+      (await toPngDataUri("/posters/dev.webp", 760, 500, "contain"))
 
     const fonts: NonNullable<ConstructorParameters<typeof ImageResponse>[1]>["fonts"] = []
     if (serifRegular) {
-      fonts.push({
-        name: "Newsreader",
-        data: serifRegular,
-        weight: 500,
-        style: "normal",
-      })
+      fonts.push({ name: "Newsreader", data: serifRegular, weight: 500, style: "normal" })
     }
     if (serifItalic) {
-      fonts.push({
-        name: "Newsreader",
-        data: serifItalic,
-        weight: 400,
-        style: "italic",
-      })
+      fonts.push({ name: "Newsreader", data: serifItalic, weight: 400, style: "italic" })
+    }
+    if (sansMedium) {
+      fonts.push({ name: "Inter", data: sansMedium, weight: 500, style: "normal" })
+    }
+    if (sansSemiBold) {
+      fonts.push({ name: "Inter", data: sansSemiBold, weight: 600, style: "normal" })
+    }
+    if (sansExtraBold) {
+      fonts.push({ name: "Inter", data: sansExtraBold, weight: 800, style: "normal" })
     }
 
-    const fontSize = title.length > 78 ? 40 : title.length > 52 ? 48 : 58
+    const hasNewsreader = Boolean(serifRegular || serifItalic)
+    const hasInter = Boolean(sansMedium || sansSemiBold || sansExtraBold)
+    const fontSize = title.length > 82 ? 38 : title.length > 54 ? 46 : 56
+    const metaParts: string[] = []
+    if (date) metaParts.push(date)
+    if (readingTime) metaParts.push(`${readingTime} min read`)
+    const metaLine = metaParts.join("  ·  ")
 
     return new ImageResponse(
       (
@@ -155,9 +308,9 @@ export async function GET(req: NextRequest) {
             flexDirection: "column",
             justifyContent: "space-between",
             backgroundColor: "#F8F6F1",
-            padding: "46px 58px",
+            padding: "44px 56px",
             border: "12px solid #EFECE4",
-            fontFamily: "Inter, system-ui, sans-serif",
+            fontFamily: hasInter ? "Inter, sans-serif" : "sans-serif",
           }}
         >
           {/* Top Branding Row */}
@@ -194,11 +347,11 @@ export async function GET(req: NextRequest) {
               <span style={{ color: "#D4D0C5", fontSize: 22 }}>|</span>
               <span
                 style={{
-                  fontSize: 16,
-                  letterSpacing: "0.08em",
+                  fontSize: 15,
+                  letterSpacing: "0.1em",
                   textTransform: "uppercase",
                   color: "#71717A",
-                  fontWeight: 500,
+                  fontWeight: 600,
                 }}
               >
                 Blogs by Vivek Verma
@@ -209,19 +362,31 @@ export async function GET(req: NextRequest) {
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "10px",
-                fontSize: 17,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: "#71717A",
+                gap: "9px",
+                padding: "6px 14px",
+                borderRadius: "9999px",
+                backgroundColor: "#EFECE4",
+                border: "1px solid #E2DDD1",
               }}
             >
-              <span style={{ color: "#DC3B26", fontSize: 20 }}>✦</span>
-              <span style={{ color: "#27272A", fontWeight: 600 }}>{primaryTag}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#DC3B26">
+                <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
+              </svg>
+              <span
+                style={{
+                  fontSize: 14,
+                  letterSpacing: "0.13em",
+                  textTransform: "uppercase",
+                  color: "#27272A",
+                  fontWeight: 600,
+                }}
+              >
+                {primaryTag}
+              </span>
             </div>
           </div>
 
-          {/* Center Main Content: Highlighted Title + Excerpt + Poster/Cover */}
+          {/* Center Content: Highlighted Title + Excerpt + Cover/Poster */}
           <div
             style={{
               display: "flex",
@@ -229,30 +394,30 @@ export async function GET(req: NextRequest) {
               flex: 1,
               alignItems: "center",
               justifyContent: "space-between",
-              gap: "38px",
+              gap: "36px",
               padding: "16px 0",
             }}
           >
-            {/* Left: Title + Excerpt */}
+            {/* Left Column */}
             <div
               style={{
                 display: "flex",
                 flexDirection: "column",
                 width: "57%",
-                gap: "18px",
+                gap: "16px",
               }}
             >
               <div
                 style={{
                   display: "flex",
                   flexWrap: "wrap",
-                  fontFamily: fonts.length > 0 ? "Newsreader, Georgia, serif" : "Georgia, serif",
+                  fontFamily: hasNewsreader ? "Newsreader, Georgia, serif" : "Georgia, serif",
                   fontSize,
-                  lineHeight: 1.12,
+                  lineHeight: 1.14,
                   letterSpacing: "-0.02em",
                   color: "#18181B",
                   columnGap: "12px",
-                  rowGap: "2px",
+                  rowGap: "3px",
                 }}
               >
                 {styledWords.map((item, idx) => (
@@ -269,126 +434,179 @@ export async function GET(req: NextRequest) {
                 ))}
               </div>
 
-              {excerpt && (
+              {excerpt ? (
                 <div
                   style={{
                     display: "flex",
-                    fontSize: 21,
+                    fontSize: 20,
                     lineHeight: 1.45,
                     color: "#52525B",
+                    fontWeight: 500,
                   }}
                 >
-                  {excerpt}
+                  <span>{excerpt}</span>
+                </div>
+              ) : null}
+
+              {metaLine ? (
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    fontSize: 16,
+                    color: "#71717A",
+                    fontWeight: 500,
+                  }}
+                >
+                  <span>{metaLine}</span>
+                </div>
+              ) : null}
+            </div>
+
+            {/* Right Column: Post Cover or Generic Category Poster */}
+            <div
+              style={{
+                display: "flex",
+                width: "40%",
+                height: "256px",
+                alignItems: "center",
+                justifyContent: "center",
+                borderRadius: "20px",
+                backgroundColor: "#FFFFFF",
+                border: "1px solid #E5E0D5",
+                padding: "10px",
+                overflow: "hidden",
+              }}
+            >
+              {visualDataUri ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={visualDataUri}
+                  alt=""
+                  width={398}
+                  height={234}
+                  style={{
+                    width: "398px",
+                    height: "234px",
+                    objectFit: "contain",
+                    borderRadius: "14px",
+                  }}
+                />
+              ) : (
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: 32,
+                    fontWeight: 800,
+                    color: "#18181B",
+                  }}
+                >
+                  <span>Vivek</span>
+                  <span style={{ color: "#FF6B00" }}>.</span>
                 </div>
               )}
+            </div>
+          </div>
+
+          {/* Bottom Section: Dotted Line + URL + Posted by Vivek Verma */}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              width: "100%",
+              gap: "16px",
+            }}
+          >
+            <svg width="1064" height="4" viewBox="0 0 1064 4">
+              <line
+                x1="2"
+                y1="2"
+                x2="1062"
+                y2="2"
+                stroke="#CEC8B8"
+                strokeWidth="2.5"
+                strokeDasharray="2 9"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            <div
+              style={{
+                display: "flex",
+                width: "100%",
+                alignItems: "center",
+                justifyContent: "space-between",
+                fontSize: 17,
+                color: "#71717A",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "10px",
+                  fontWeight: 500,
+                  color: "#52525B",
+                }}
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#DC3B26"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+                <span>{displayUrl}</span>
+              </div>
 
               <div
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  gap: "12px",
-                  fontSize: 17,
-                  color: "#71717A",
+                  gap: "10px",
+                  padding: "7px 12px 7px 18px",
+                  borderRadius: "9999px",
+                  backgroundColor: "#EFECE4",
+                  border: "1px solid #DFDAD0",
+                  color: "#52525B",
+                  fontSize: 16,
                 }}
               >
-                {date ? <span>{date}</span> : null}
-                {date && readingTime ? <span style={{ color: "#D4D0C5" }}>·</span> : null}
-                {readingTime ? <span>{readingTime} min read</span> : null}
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "5px",
+                  }}
+                >
+                  <span style={{ fontWeight: 500 }}>Posted by</span>
+                  <span style={{ color: "#18181B", fontWeight: 600 }}>Vivek Verma</span>
+                </div>
+                {avatarDataUri ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={avatarDataUri}
+                    alt="Vivek Verma"
+                    width={34}
+                    height={34}
+                    style={{
+                      width: "34px",
+                      height: "34px",
+                      borderRadius: "9999px",
+                      objectFit: "cover",
+                      border: "1px solid #D4D0C5",
+                    }}
+                  />
+                ) : null}
               </div>
-            </div>
-
-            {/* Right: Cover Image or Generic Category Poster */}
-            <div
-              style={{
-                display: "flex",
-                width: "40%",
-                height: "280px",
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: "20px",
-                overflow: "hidden",
-                backgroundColor: "#F8F6F1",
-              }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={visualUrl}
-                alt=""
-                width={420}
-                height={265}
-                style={{
-                  width: "420px",
-                  height: "265px",
-                  objectFit: "contain",
-                  borderRadius: "16px",
-                }}
-              />
-            </div>
-          </div>
-
-          {/* Dotted Separator */}
-          <div
-            style={{
-              display: "flex",
-              width: "100%",
-              borderTop: "2px dotted #D4CFC2",
-              marginBottom: "18px",
-            }}
-          />
-
-          {/* Bottom Row: Post URL + Posted by Pill */}
-          <div
-            style={{
-              display: "flex",
-              width: "100%",
-              alignItems: "center",
-              justifyContent: "space-between",
-              fontSize: 18,
-              color: "#71717A",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                fontWeight: 500,
-                color: "#52525B",
-              }}
-            >
-              <span style={{ color: "#DC3B26" }}>↗</span>
-              <span>{displayUrl}</span>
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "12px",
-                padding: "8px 14px 8px 18px",
-                borderRadius: "9999px",
-                backgroundColor: "#EFECE4",
-                border: "1px solid #DFDAD0",
-                color: "#52525B",
-              }}
-            >
-              <span>
-                Posted by <strong style={{ color: "#18181B", fontWeight: 600 }}>Vivek Verma</strong>
-              </span>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={avatarUrl}
-                alt="Vivek Verma"
-                width={34}
-                height={34}
-                style={{
-                  width: "34px",
-                  height: "34px",
-                  borderRadius: "50%",
-                  objectFit: "cover",
-                  border: "1px solid #D4D0C5",
-                }}
-              />
             </div>
           </div>
         </div>
@@ -396,11 +614,16 @@ export async function GET(req: NextRequest) {
       {
         width: 1200,
         height: 630,
+        headers: {
+          "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
+        },
         ...(fonts.length > 0 ? { fonts } : {}),
       }
     )
   } catch (e: any) {
     console.error("Failed to generate OG image:", e)
-    return new Response("Failed to generate image", { status: 500 })
+    return new Response(`Failed to generate image: ${e?.message || "Unknown error"}`, {
+      status: 500,
+    })
   }
 }

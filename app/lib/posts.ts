@@ -87,13 +87,15 @@ export async function getAllPosts() {
       dbPosts.forEach((dbPost) => {
         const id = dbPost.slug || dbPost.id.toString()
         if (!postMap.has(id)) {
+          const cleanedBody = dbPost.content.replace(/<!--[\s\S]*?-->/g, '').trim()
+          const plainExcerpt = cleanedBody.replace(/[#*`~_>]/g, '').replace(/\s+/g, ' ').trim()
           postMap.set(id, {
             id,
             title: dbPost.title,
             date: dbPost.createdAt.toISOString(),
-            excerpt: dbPost.content.substring(0, 150) + '...',
+            excerpt: plainExcerpt.length > 150 ? plainExcerpt.substring(0, 150) + '...' : plainExcerpt,
             tags: dbPost.tags || [],
-            content: dbPost.content,
+            content: cleanedBody,
           })
         }
       })
@@ -201,6 +203,13 @@ export async function getPostById(id: string) {
     }
 
       if (dbPost) {
+      const hlMatch = dbPost.content.match(/<!--\s*titleHighlights:\s*(\[[^\]]*\])\s*-->/i)
+      const coverMatch = dbPost.content.match(/<!--\s*coverImage:\s*([^\s>]+)\s*-->/i)
+      const titleHighlights = hlMatch?.[1] ? parseTitleHighlights(hlMatch[1]) : []
+      const coverImage = coverMatch?.[1] || undefined
+      const cleanedBody = dbPost.content.replace(/<!--[\s\S]*?-->/g, '').trim()
+      const plainExcerpt = cleanedBody.replace(/[#*`~_>]/g, '').replace(/\s+/g, ' ').trim()
+
         const processedContent = await remark()
           .use(remarkMath)
           .use(remarkGfm)
@@ -210,13 +219,8 @@ export async function getPostById(id: string) {
           .use(rehypeSlug)
           .use(rehypePrettyCode, prettyCodeOptions)
           .use(rehypeStringify)
-          .process(dbPost.content)
+          .process(cleanedBody)
       const contentHtml = processedContent.toString()
-
-      const hlMatch = dbPost.content.match(/<!--\s*titleHighlights:\s*(\[[^\]]*\])\s*-->/i)
-      const coverMatch = dbPost.content.match(/<!--\s*coverImage:\s*([^\s>]+)\s*-->/i)
-      const titleHighlights = hlMatch?.[1] ? parseTitleHighlights(hlMatch[1]) : []
-      const coverImage = coverMatch?.[1] || undefined
 
       return {
         id: dbPost.slug || dbPost.id.toString(),
@@ -226,7 +230,7 @@ export async function getPostById(id: string) {
         date: dbPost.createdAt.toISOString(),
         contentHtml,
         tags: dbPost.tags || [],
-        excerpt: dbPost.content.substring(0, 150) + '...',
+        excerpt: plainExcerpt.length > 150 ? plainExcerpt.substring(0, 150) + '...' : plainExcerpt,
         readingTime: calculateReadingTime(contentHtml),
       } as PostData
     }

@@ -3,6 +3,10 @@ import { Suspense } from "react"
 import { ArchiveContent } from "@/components/archive-content"
 import { getPostsByYearAction, getAllTagsAction } from "@/app/actions/posts"
 
+import { SITE_NAME, SITE_URL } from "@/lib/seo"
+
+const archiveOgImage = `${SITE_URL}/api/og.png?title=${encodeURIComponent("Complete Writing Archive")}&excerpt=${encodeURIComponent("Every article, essay, and engineering deep dive written by Vivek Verma.")}&tags=architecture&cover=/headers/archive-header.webp`
+
 export const metadata: Metadata = {
   title: 'Archive',
   description: 'Complete archive of all blog posts and articles written by Vivek Verma.',
@@ -10,8 +14,15 @@ export const metadata: Metadata = {
     canonical: '/archive',
   },
   openGraph: {
-    title: 'Archive | Vivek Verma',
+    title: `Archive | ${SITE_NAME}`,
     description: 'Complete archive of all blog posts and articles written by Vivek Verma.',
+    images: [{ url: archiveOgImage, width: 1200, height: 630, alt: `Archive | ${SITE_NAME}` }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `Archive | ${SITE_NAME}`,
+    description: 'Complete archive of all blog posts and articles written by Vivek Verma.',
+    images: [archiveOgImage],
   },
 }
 

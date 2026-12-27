@@ -43,7 +43,6 @@ export default async function Post({ params }: { params: Promise<{ id: string }>
       notFound()
     }
 
-    const postUrl = `https://blogsbyvivek.vercel.app/posts/${id}`
     const readingTime = post.readingTime || 1
     
     const [viewCount, likeCount, commentCount, allPostsMeta] = await Promise.all([
@@ -141,6 +140,9 @@ export default async function Post({ params }: { params: Promise<{ id: string }>
                   initialLikes={initialLikes} 
                   date={new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
                   readingTime={readingTime}
+                  tags={post.tags}
+                  coverImage={post.coverImage}
+                  titleHighlights={post.titleHighlights}
                 />
               </div>
               {post.tags && post.tags.length > 0 && (

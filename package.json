@@ -91,6 +91,7 @@
     "remark-math": "^6.0.0",
     "remark-rehype": "^11.1.2",
     "resend": "^6.12.3",
+    "sharp": "^0.35.6",
     "shiki": "^4.1.0",
     "sonner": "^1.7.1",
     "tailwind-merge": "^2.5.5",

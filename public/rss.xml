@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
     <channel>
-        <title>Vivek Verma's Blog</title>
-        <link>https://thisisvivek.in</link>
+        <title>Blogs by Vivek Verma</title>
+        <link>https://blogs.thisisvivek.in</link>
         <description>Personal blog, technical articles, and engineering notes by Vivek Verma. Exploring software engineering, web development, AI, systems, and life.</description>
-        <lastBuildDate>Sun, 27 Dec 2026 16:21:28 GMT</lastBuildDate>
+        <lastBuildDate>Sun, 27 Dec 2026 20:34:53 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>Feed for Node.js</generator>
         <language>en-US</language>
         <image>
-            <title>Vivek Verma's Blog</title>
-            <url>https://thisisvivek.vercel.app/viveklogo.jpg</url>
-            <link>https://thisisvivek.vercel.app</link>
+            <title>Blogs by Vivek Verma</title>
+            <url>https://blogs.thisisvivek.in/viveklogo.jpg</url>
+            <link>https://blogs.thisisvivek.in</link>
         </image>
         <copyright>All rights reserved 2026 Vivek Verma</copyright>
         <item>
             <title><![CDATA[Something out of my daily life grinding]]></title>
-            <link>https://thisisvivek.vercel.app/posts/daily-life-grinding</link>
-            <guid>https://thisisvivek.vercel.app/posts/daily-life-grinding</guid>
+            <link>https://blogs.thisisvivek.in/posts/daily-life-grinding</link>
+            <guid>https://blogs.thisisvivek.in/posts/daily-life-grinding</guid>
             <pubDate>Fri, 29 May 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[I was going through one of my project and I found out like it stores each view count and like count on to the database, so whenever user clicks to see the post or clicks to like the post it sends an API request...]]></description>
             <content:encoded><![CDATA[
@@ -120,8 +120,8 @@ app.get('/api/blog/:id', async (req, res) => {
         </item>
         <item>
             <title><![CDATA[Sunday Reads: The Best Dev Content We Found This Week]]></title>
-            <link>https://thisisvivek.vercel.app/posts/5-april</link>
-            <guid>https://thisisvivek.vercel.app/posts/5-april</guid>
+            <link>https://blogs.thisisvivek.in/posts/5-april</link>
+            <guid>https://blogs.thisisvivek.in/posts/5-april</guid>
             <pubDate>Sun, 05 Apr 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Sunday Reads: The Best Dev Content We Found This Week
@@ -177,8 +177,8 @@ Enjoy your Sunday. The code will be there Monday. Close the laptop.
         </item>
         <item>
             <title><![CDATA[OpenAI's Generous Giveaway: Free ChatGPT Go Subscription for One Year in India Starting November 4, 2025]]></title>
-            <link>https://thisisvivek.vercel.app/posts/openai</link>
-            <guid>https://thisisvivek.vercel.app/posts/openai</guid>
+            <link>https://blogs.thisisvivek.in/posts/openai</link>
+            <guid>https://blogs.thisisvivek.in/posts/openai</guid>
             <pubDate>Fri, 31 Oct 2025 00:00:00 GMT</pubDate>
             <description><![CDATA[
 ![ChatGPT Logo](https://example.com/chatgpt-go-india.jpg)  
@@ -258,8 +258,8 @@ Mark your calendar, sign up early, and let's see what you create. What's your fi
         </item>
         <item>
             <title><![CDATA[Beyond the Template: Why Custom-Made Elements are the Future of Web Design ]]></title>
-            <link>https://thisisvivek.vercel.app/posts/Tailark</link>
-            <guid>https://thisisvivek.vercel.app/posts/Tailark</guid>
+            <link>https://blogs.thisisvivek.in/posts/Tailark</link>
+            <guid>https://blogs.thisisvivek.in/posts/Tailark</guid>
             <pubDate>Wed, 13 Aug 2025 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Beyond the Template: Why Custom-Made Elements are the Future of Web Design
@@ -314,8 +314,8 @@ What would have taken me an hour or two of fiddling with divs and flexbox took m
         </item>
         <item>
             <title><![CDATA[Introduction to GSAP - The Ultimate library for web animations.]]></title>
-            <link>https://thisisvivek.vercel.app/posts/GSAP</link>
-            <guid>https://thisisvivek.vercel.app/posts/GSAP</guid>
+            <link>https://blogs.thisisvivek.in/posts/GSAP</link>
+            <guid>https://blogs.thisisvivek.in/posts/GSAP</guid>
             <pubDate>Sat, 05 Jul 2025 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # 🚀 Getting Started with GSAP: The Ultimate Web Animation Library
@@ -481,8 +481,8 @@ GSAP is ideal for:
         </item>
         <item>
             <title><![CDATA[Framer Motion - A library allowing devs to create smooth animation.]]></title>
-            <link>https://thisisvivek.vercel.app/posts/FramerMotion</link>
-            <guid>https://thisisvivek.vercel.app/posts/FramerMotion</guid>
+            <link>https://blogs.thisisvivek.in/posts/FramerMotion</link>
+            <guid>https://blogs.thisisvivek.in/posts/FramerMotion</guid>
             <pubDate>Fri, 04 Jul 2025 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Framer Motion - A godlike webstie for web-developers
@@ -609,8 +609,8 @@ function Modal({ isVisible }) {
         </item>
         <item>
             <title><![CDATA[Tech Tidbits: Diving into the World of Innovation]]></title>
-            <link>https://thisisvivek.vercel.app/posts/tidbits</link>
-            <guid>https://thisisvivek.vercel.app/posts/tidbits</guid>
+            <link>https://blogs.thisisvivek.in/posts/tidbits</link>
+            <guid>https://blogs.thisisvivek.in/posts/tidbits</guid>
             <pubDate>Mon, 30 Jun 2025 00:00:00 GMT</pubDate>
             <description><![CDATA[
 
@@ -680,8 +680,8 @@ Thanks for reading, and here's to exploring the tech universe, one byte at a tim
         </item>
         <item>
             <title><![CDATA[VS-Code extensions everyone should know]]></title>
-            <link>https://thisisvivek.vercel.app/posts/extension</link>
-            <guid>https://thisisvivek.vercel.app/posts/extension</guid>
+            <link>https://blogs.thisisvivek.in/posts/extension</link>
+            <guid>https://blogs.thisisvivek.in/posts/extension</guid>
             <pubDate>Mon, 30 Jun 2025 00:00:00 GMT</pubDate>
             <description><![CDATA[
 
@@ -732,8 +732,8 @@ You can download these extensions from the extensions section in VS-code itself.
         </item>
         <item>
             <title><![CDATA[⚛️ React Bits: Tiny Pieces That Make You a Better React Developer]]></title>
-            <link>https://thisisvivek.vercel.app/posts/ReacBits</link>
-            <guid>https://thisisvivek.vercel.app/posts/ReacBits</guid>
+            <link>https://blogs.thisisvivek.in/posts/ReacBits</link>
+            <guid>https://blogs.thisisvivek.in/posts/ReacBits</guid>
             <pubDate>Sun, 29 Jun 2025 00:00:00 GMT</pubDate>
             <description><![CDATA[
 Hey friends! 👋
@@ -907,8 +907,8 @@ That's what React Bits is all about.]]></content:encoded>
         </item>
         <item>
             <title><![CDATA[I only see you]]></title>
-            <link>https://thisisvivek.vercel.app/posts/Poetry1</link>
-            <guid>https://thisisvivek.vercel.app/posts/Poetry1</guid>
+            <link>https://blogs.thisisvivek.in/posts/Poetry1</link>
+            <guid>https://blogs.thisisvivek.in/posts/Poetry1</guid>
             <pubDate>Thu, 12 Jun 2025 00:00:00 GMT</pubDate>
             <description><![CDATA[
 I have known the world in passing,
@@ -943,8 +943,8 @@ and you, my true north of warmth.
         </item>
         <item>
             <title><![CDATA[Running AI Coding Agents in the Cloud with Railway]]></title>
-            <link>https://thisisvivek.vercel.app/posts/180526</link>
-            <guid>https://thisisvivek.vercel.app/posts/180526</guid>
+            <link>https://blogs.thisisvivek.in/posts/180526</link>
+            <guid>https://blogs.thisisvivek.in/posts/180526</guid>
             <pubDate>Mon, 18 May 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Running AI Coding Agents in the Cloud with Railway
@@ -1007,8 +1007,8 @@ I'll share more as I go. If you're also exploring AI agents or Railway, would lo
         </item>
         <item>
             <title><![CDATA[Sunday Reads: The Best Dev Content We Found This Week]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-04-05_Sunday_Reads_The_Best_Dev_Content_We_Found_This_Week</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-04-05_Sunday_Reads_The_Best_Dev_Content_We_Found_This_Week</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-04-05_Sunday_Reads_The_Best_Dev_Content_We_Found_This_Week</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-04-05_Sunday_Reads_The_Best_Dev_Content_We_Found_This_Week</guid>
             <pubDate>Sun, 05 Apr 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Sunday Reads: The Best Dev Content We Found This Week
@@ -1065,8 +1065,8 @@ Enjoy your Sunday. The code will be there Monday. Close the laptop.
         </item>
         <item>
             <title><![CDATA[Building Your First RAG Application: From Zero to Production]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-04-04_Building_Your_First_RAG_Application_From_Zero_to_Production</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-04-04_Building_Your_First_RAG_Application_From_Zero_to_Production</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-04-04_Building_Your_First_RAG_Application_From_Zero_to_Production</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-04-04_Building_Your_First_RAG_Application_From_Zero_to_Production</guid>
             <pubDate>Sat, 04 Apr 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Building Your First RAG Application: From Zero to Production
@@ -1197,8 +1197,8 @@ This pattern powers most enterprise AI deployments in 2026. Learn it well.
         </item>
         <item>
             <title><![CDATA[RAM Prices in April 2026: Is the Correction Finally Coming?]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-04-03_RAM_Prices_in_April_2026_Is_the_Correction_Finally_Coming</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-04-03_RAM_Prices_in_April_2026_Is_the_Correction_Finally_Coming</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-04-03_RAM_Prices_in_April_2026_Is_the_Correction_Finally_Coming</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-04-03_RAM_Prices_in_April_2026_Is_the_Correction_Finally_Coming</guid>
             <pubDate>Fri, 03 Apr 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # RAM Prices in April 2026: Is the Correction Finally Coming?
@@ -1264,8 +1264,8 @@ The softening is real. The crash is still not here. Plan accordingly.
         </item>
         <item>
             <title><![CDATA[API Rate Limiting: How to Build It and Why You Need It Yesterday]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-04-02_API_Rate_Limiting_How_to_Build_It_and_Why_You_Need_It_Yesterday</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-04-02_API_Rate_Limiting_How_to_Build_It_and_Why_You_Need_It_Yesterday</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-04-02_API_Rate_Limiting_How_to_Build_It_and_Why_You_Need_It_Yesterday</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-04-02_API_Rate_Limiting_How_to_Build_It_and_Why_You_Need_It_Yesterday</guid>
             <pubDate>Thu, 02 Apr 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # API Rate Limiting: How to Build It and Why You Need It Yesterday
@@ -1360,8 +1360,8 @@ Rate limiting is non-negotiable for any production API. Implement it before laun
         </item>
         <item>
             <title><![CDATA[We Rewrote Our Entire App in Brainfuck and It's 10x Faster (April Fools)]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-04-01_We_Rewrote_Our_Entire_App_in_Brainfuck_and_Its_10x_Faster_April_Fools</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-04-01_We_Rewrote_Our_Entire_App_in_Brainfuck_and_Its_10x_Faster_April_Fools</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-04-01_We_Rewrote_Our_Entire_App_in_Brainfuck_and_Its_10x_Faster_April_Fools</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-04-01_We_Rewrote_Our_Entire_App_in_Brainfuck_and_Its_10x_Faster_April_Fools</guid>
             <pubDate>Wed, 01 Apr 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # We Rewrote Our Entire App in Brainfuck and It's 10x Faster
@@ -1418,8 +1418,8 @@ Happy April Fools. Now go ship something in a language that has if statements.
         </item>
         <item>
             <title><![CDATA[End of Q1 2026: Dev Ecosystem State of the Union]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-31_End_of_Q1_2026_Dev_Ecosystem_State_of_the_Union</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-31_End_of_Q1_2026_Dev_Ecosystem_State_of_the_Union</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-31_End_of_Q1_2026_Dev_Ecosystem_State_of_the_Union</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-31_End_of_Q1_2026_Dev_Ecosystem_State_of_the_Union</guid>
             <pubDate>Tue, 31 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # End of Q1 2026: Dev Ecosystem State of the Union
@@ -1487,8 +1487,8 @@ Q2 starts tomorrow. Keep building.
         </item>
         <item>
             <title><![CDATA[The Art of Writing Clean Code: Principles That Actually Stick]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-30_The_Art_of_Writing_Clean_Code_Principles_That_Actually_Stick</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-30_The_Art_of_Writing_Clean_Code_Principles_That_Actually_Stick</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-30_The_Art_of_Writing_Clean_Code_Principles_That_Actually_Stick</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-30_The_Art_of_Writing_Clean_Code_Principles_That_Actually_Stick</guid>
             <pubDate>Mon, 30 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # The Art of Writing Clean Code: Principles That Actually Stick
@@ -1587,8 +1587,8 @@ Clean code is code your teammate can understand, modify, and debug without askin
         </item>
         <item>
             <title><![CDATA[AI-Generated Code Quality: Are We Shipping More Bugs?]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-29_AI-Generated_Code_Quality_Are_We_Shipping_More_Bugs</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-29_AI-Generated_Code_Quality_Are_We_Shipping_More_Bugs</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-29_AI-Generated_Code_Quality_Are_We_Shipping_More_Bugs</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-29_AI-Generated_Code_Quality_Are_We_Shipping_More_Bugs</guid>
             <pubDate>Sun, 29 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # AI-Generated Code Quality: Are We Shipping More Bugs?
@@ -1680,8 +1680,8 @@ Use AI as a first draft generator, not a final answer machine.
         </item>
         <item>
             <title><![CDATA[Zero Trust Architecture: Building Security for the Perimeter-less World]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-28_Zero_Trust_Architecture_Building_Security_for_the_Perimeter-less_World</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-28_Zero_Trust_Architecture_Building_Security_for_the_Perimeter-less_World</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-28_Zero_Trust_Architecture_Building_Security_for_the_Perimeter-less_World</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-28_Zero_Trust_Architecture_Building_Security_for_the_Perimeter-less_World</guid>
             <pubDate>Sat, 28 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Zero Trust Architecture: Building Security for the Perimeter-less World
@@ -1798,8 +1798,8 @@ Start with 1-2. Build from there. Full Zero Trust is a multi-year journey.
         </item>
         <item>
             <title><![CDATA[Cloudflare Workers: The Best Serverless Platform You Might Be Ignoring]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-27_Cloudflare_Workers_The_Best_Serverless_Platform_You_Might_Be_Ignoring</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-27_Cloudflare_Workers_The_Best_Serverless_Platform_You_Might_Be_Ignoring</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-27_Cloudflare_Workers_The_Best_Serverless_Platform_You_Might_Be_Ignoring</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-27_Cloudflare_Workers_The_Best_Serverless_Platform_You_Might_Be_Ignoring</guid>
             <pubDate>Fri, 27 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Cloudflare Workers: The Best Serverless Platform You Might Be Ignoring
@@ -1930,8 +1930,8 @@ If your app has a global user base and latency-sensitive paths, Cloudflare Worke
         </item>
         <item>
             <title><![CDATA[Meme Thursday: When Fixing One Bug Creates Five More]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-26_Meme_Thursday_When_Fixing_One_Bug_Creates_Five_More</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-26_Meme_Thursday_When_Fixing_One_Bug_Creates_Five_More</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-26_Meme_Thursday_When_Fixing_One_Bug_Creates_Five_More</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-26_Meme_Thursday_When_Fixing_One_Bug_Creates_Five_More</guid>
             <pubDate>Thu, 26 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Meme Thursday: When Fixing One Bug Creates Five More
@@ -2061,8 +2061,8 @@ Fix the root cause. Always.
         </item>
         <item>
             <title><![CDATA[AI Ethics in 2026: The Questions We Can't Ignore]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-25_AI_Ethics_in_2026_The_Questions_We_Cant_Ignore</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-25_AI_Ethics_in_2026_The_Questions_We_Cant_Ignore</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-25_AI_Ethics_in_2026_The_Questions_We_Cant_Ignore</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-25_AI_Ethics_in_2026_The_Questions_We_Cant_Ignore</guid>
             <pubDate>Wed, 25 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # AI Ethics in 2026: The Questions We Can't Ignore
@@ -2138,8 +2138,8 @@ We're building the infrastructure of a transformed society. The ethics matter be
         </item>
         <item>
             <title><![CDATA[Cursor AI: A Month of Real Usage Review]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-24_Cursor_AI_A_Month_of_Real_Usage_Review</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-24_Cursor_AI_A_Month_of_Real_Usage_Review</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-24_Cursor_AI_A_Month_of_Real_Usage_Review</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-24_Cursor_AI_A_Month_of_Real_Usage_Review</guid>
             <pubDate>Tue, 24 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Cursor AI: A Month of Real Usage Review
@@ -2239,8 +2239,8 @@ The bugs and limitations are real but the productivity gains outweigh them signi
         </item>
         <item>
             <title><![CDATA[Astro Framework: The Best Choice for Content-Heavy Sites in 2026]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-23_Astro_Framework_The_Best_Choice_for_Content-Heavy_Sites_in_2026</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-23_Astro_Framework_The_Best_Choice_for_Content-Heavy_Sites_in_2026</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-23_Astro_Framework_The_Best_Choice_for_Content-Heavy_Sites_in_2026</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-23_Astro_Framework_The_Best_Choice_for_Content-Heavy_Sites_in_2026</guid>
             <pubDate>Mon, 23 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Astro Framework: The Best Choice for Content-Heavy Sites in 2026
@@ -2378,8 +2378,8 @@ For your blog specifically, Vivek — Astro is worth seriously considering.
         </item>
         <item>
             <title><![CDATA[RAM Investment: Is Now the Time to Buy or Wait?]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-22_RAM_Investment_Is_Now_the_Time_to_Buy_or_Wait</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-22_RAM_Investment_Is_Now_the_Time_to_Buy_or_Wait</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-22_RAM_Investment_Is_Now_the_Time_to_Buy_or_Wait</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-22_RAM_Investment_Is_Now_the_Time_to_Buy_or_Wait</guid>
             <pubDate>Sun, 22 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # RAM Investment: Is Now the Time to Buy or Wait?
@@ -2459,8 +2459,8 @@ For most developers: **Buy what you need when you need it.** The productivity co
         </item>
         <item>
             <title><![CDATA[Software Supply Chain Security: Protecting Your Build Pipeline]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-21_Software_Supply_Chain_Security_Protecting_Your_Build_Pipeline</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-21_Software_Supply_Chain_Security_Protecting_Your_Build_Pipeline</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-21_Software_Supply_Chain_Security_Protecting_Your_Build_Pipeline</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-21_Software_Supply_Chain_Security_Protecting_Your_Build_Pipeline</guid>
             <pubDate>Sat, 21 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Software Supply Chain Security: Protecting Your Build Pipeline
@@ -2595,8 +2595,8 @@ This takes half a day to implement. Do it.
         </item>
         <item>
             <title><![CDATA[Spring Dev Refresh: Clean Up Your Codebase Before Q2]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-20_Spring_Dev_Refresh_Clean_Up_Your_Codebase_Before_Q2</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-20_Spring_Dev_Refresh_Clean_Up_Your_Codebase_Before_Q2</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-20_Spring_Dev_Refresh_Clean_Up_Your_Codebase_Before_Q2</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-20_Spring_Dev_Refresh_Clean_Up_Your_Codebase_Before_Q2</guid>
             <pubDate>Fri, 20 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Spring Dev Refresh: Clean Up Your Codebase Before Q2
@@ -2718,8 +2718,8 @@ Schedule it. Protect the time. Ship it.
         </item>
         <item>
             <title><![CDATA[Multimodal AI: When Models Can See, Hear, and Understand Everything]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-19_Multimodal_AI_When_Models_Can_See_Hear_and_Understand_Everything</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-19_Multimodal_AI_When_Models_Can_See_Hear_and_Understand_Everything</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-19_Multimodal_AI_When_Models_Can_See_Hear_and_Understand_Everything</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-19_Multimodal_AI_When_Models_Can_See_Hear_and_Understand_Everything</guid>
             <pubDate>Thu, 19 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Multimodal AI: When Models Can See, Hear, and Understand Everything
@@ -2843,8 +2843,8 @@ If you're building apps and not considering multimodal inputs, you're leaving ca
         </item>
         <item>
             <title><![CDATA[Prisma vs Drizzle ORM: The TypeScript Database Showdown]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-18_Prisma_vs_Drizzle_ORM_The_TypeScript_Database_Showdown</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-18_Prisma_vs_Drizzle_ORM_The_TypeScript_Database_Showdown</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-18_Prisma_vs_Drizzle_ORM_The_TypeScript_Database_Showdown</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-18_Prisma_vs_Drizzle_ORM_The_TypeScript_Database_Showdown</guid>
             <pubDate>Wed, 18 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Prisma vs Drizzle ORM: The TypeScript Database Showdown
@@ -2973,8 +2973,8 @@ In 2026: Both are production-grade choices. The trend is moving toward Drizzle f
         </item>
         <item>
             <title><![CDATA[Happy St. Patrick's Day: Go (Golang) is the Luck of Your Backend]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-17_Happy_St_Patricks_Day_Go_Golang_is_the_Luck_of_Your_Backend</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-17_Happy_St_Patricks_Day_Go_Golang_is_the_Luck_of_Your_Backend</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-17_Happy_St_Patricks_Day_Go_Golang_is_the_Luck_of_Your_Backend</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-17_Happy_St_Patricks_Day_Go_Golang_is_the_Luck_of_Your_Backend</guid>
             <pubDate>Tue, 17 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Happy St. Patrick's Day: Go (Golang) is the Luck of Your Backend
@@ -3102,8 +3102,8 @@ Happy St. Patrick's Day. May your goroutines never deadlock. 🍀
         </item>
         <item>
             <title><![CDATA[Social Engineering in 2026: The Human Firewall Problem]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-16_Social_Engineering_in_2026_The_Human_Firewall_Problem</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-16_Social_Engineering_in_2026_The_Human_Firewall_Problem</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-16_Social_Engineering_in_2026_The_Human_Firewall_Problem</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-16_Social_Engineering_in_2026_The_Human_Firewall_Problem</guid>
             <pubDate>Mon, 16 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Social Engineering in 2026: The Human Firewall Problem
@@ -3193,8 +3193,8 @@ Security training that includes simulated phishing campaigns is the most effecti
         </item>
         <item>
             <title><![CDATA[AI Agents vs AI Assistants: Understanding the Real Difference]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-15_AI_Agents_vs_AI_Assistants_Understanding_the_Real_Difference</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-15_AI_Agents_vs_AI_Assistants_Understanding_the_Real_Difference</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-15_AI_Agents_vs_AI_Assistants_Understanding_the_Real_Difference</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-15_AI_Agents_vs_AI_Assistants_Understanding_the_Real_Difference</guid>
             <pubDate>Sun, 15 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # AI Agents vs AI Assistants: Understanding the Real Difference
@@ -3295,8 +3295,8 @@ Agents are the direction AI is going. Understanding them now puts you ahead.
         </item>
         <item>
             <title><![CDATA[Happy Pi Day: Math, Code, and the Beauty of Irrational Numbers]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-14_Happy_Pi_Day_Math_Code_and_the_Beauty_of_Irrational_Numbers</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-14_Happy_Pi_Day_Math_Code_and_the_Beauty_of_Irrational_Numbers</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-14_Happy_Pi_Day_Math_Code_and_the_Beauty_of_Irrational_Numbers</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-14_Happy_Pi_Day_Math_Code_and_the_Beauty_of_Irrational_Numbers</guid>
             <pubDate>Sat, 14 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Happy Pi Day: Math, Code, and the Beauty of Irrational Numbers
@@ -3419,8 +3419,8 @@ Now go compute something beautiful. 🥧
         </item>
         <item>
             <title><![CDATA[tRPC: End-to-End Type Safety Without the GraphQL Complexity]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-13_tRPC_End-to-End_Type_Safety_Without_the_GraphQL_Complexity</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-13_tRPC_End-to-End_Type_Safety_Without_the_GraphQL_Complexity</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-13_tRPC_End-to-End_Type_Safety_Without_the_GraphQL_Complexity</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-13_tRPC_End-to-End_Type_Safety_Without_the_GraphQL_Complexity</guid>
             <pubDate>Fri, 13 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # tRPC: End-to-End Type Safety Without the GraphQL Complexity
@@ -3539,8 +3539,8 @@ This is what "end-to-end type safety" actually means in practice.
         </item>
         <item>
             <title><![CDATA[When RAM Hits $5 Per GB: The Market Peak and What Comes Next]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-12_When_RAM_Hits_5_Per_GB_The_Market_Peak_and_What_Comes_Next</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-12_When_RAM_Hits_5_Per_GB_The_Market_Peak_and_What_Comes_Next</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-12_When_RAM_Hits_5_Per_GB_The_Market_Peak_and_What_Comes_Next</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-12_When_RAM_Hits_5_Per_GB_The_Market_Peak_and_What_Comes_Next</guid>
             <pubDate>Thu, 12 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # When RAM Hits $5 Per GB: The Market Peak and What Comes Next
@@ -3617,8 +3617,8 @@ MU (Micron) stock movement often predicts DRAM price direction 3-6 months early.
         </item>
         <item>
             <title><![CDATA[Ransomware in 2026: The Threat That Keeps Evolving]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-11_Ransomware_in_2026_The_Threat_That_Keeps_Evolving</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-11_Ransomware_in_2026_The_Threat_That_Keeps_Evolving</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-11_Ransomware_in_2026_The_Threat_That_Keeps_Evolving</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-11_Ransomware_in_2026_The_Threat_That_Keeps_Evolving</guid>
             <pubDate>Wed, 11 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Ransomware in 2026: The Threat That Keeps Evolving
@@ -3724,8 +3724,8 @@ The best time to plan your ransomware response is before you need it.
         </item>
         <item>
             <title><![CDATA[Modern CI/CD: From Code to Production in Minutes]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-10_Modern_CICD_From_Code_to_Production_in_Minutes</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-10_Modern_CICD_From_Code_to_Production_in_Minutes</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-10_Modern_CICD_From_Code_to_Production_in_Minutes</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-10_Modern_CICD_From_Code_to_Production_in_Minutes</guid>
             <pubDate>Tue, 10 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Modern CI/CD: From Code to Production in Minutes
@@ -3733,8 +3733,7 @@ The best time to plan your ransomware response is before you need it.
 CI/CD has gone from "nice to have" to table stakes. Here's how to build a modern pipeline that actually ships with confidence.
 
 ## The Goal
-
-...]]></description>
+...]]></description>
             <content:encoded><![CDATA[
 # Modern CI/CD: From Code to Production in Minutes
 
@@ -3866,8 +3865,8 @@ CI/CD is only as good as the checks you run. Invest in your test suite first. Th
         </item>
         <item>
             <title><![CDATA[Running LLMs Locally with Ollama: Your Complete Setup Guide]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-09_Running_LLMs_Locally_with_Ollama_Your_Complete_Setup_Guide</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-09_Running_LLMs_Locally_with_Ollama_Your_Complete_Setup_Guide</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-09_Running_LLMs_Locally_with_Ollama_Your_Complete_Setup_Guide</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-09_Running_LLMs_Locally_with_Ollama_Your_Complete_Setup_Guide</guid>
             <pubDate>Mon, 09 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Running LLMs Locally with Ollama: Your Complete Setup Guide
@@ -3991,15 +3990,14 @@ Local LLMs have crossed the "good enough" threshold for many tasks. The setup ta
         </item>
         <item>
             <title><![CDATA[HTTPS Everywhere: Why HTTP Is Dead and What That Means for You]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-08_HTTPS_Everywhere_Why_HTTP_Is_Dead_and_What_That_Means_for_You</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-08_HTTPS_Everywhere_Why_HTTP_Is_Dead_and_What_That_Means_for_You</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-08_HTTPS_Everywhere_Why_HTTP_Is_Dead_and_What_That_Means_for_You</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-08_HTTPS_Everywhere_Why_HTTP_Is_Dead_and_What_That_Means_for_You</guid>
             <pubDate>Sun, 08 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # HTTPS Everywhere: Why HTTP Is Dead and What That Means for You
 
 HTTP without TLS is effectively banned from the modern web. Here's the technical story and what you need to implement properly.
-
-...]]></description>
+...]]></description>
             <content:encoded><![CDATA[
 # HTTPS Everywhere: Why HTTP Is Dead and What That Means for You
 
@@ -4099,8 +4097,8 @@ This is the final boss of HTTPS. Do it when your HTTPS setup is solid and you're
         </item>
         <item>
             <title><![CDATA[Dark Mode vs Light Mode: The War That Developers Take Way Too Seriously]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-07_Dark_Mode_vs_Light_Mode_The_War_That_Developers_Take_Way_Too_Seriously</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-07_Dark_Mode_vs_Light_Mode_The_War_That_Developers_Take_Way_Too_Seriously</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-07_Dark_Mode_vs_Light_Mode_The_War_That_Developers_Take_Way_Too_Seriously</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-07_Dark_Mode_vs_Light_Mode_The_War_That_Developers_Take_Way_Too_Seriously</guid>
             <pubDate>Sat, 07 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Dark Mode vs Light Mode: The War That Developers Take Way Too Seriously
@@ -4216,8 +4214,8 @@ If you're building an app and only supporting one mode in 2026, you're doing it 
         </item>
         <item>
             <title><![CDATA[Vector Databases Explained: The Memory Layer of AI Applications]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-06_Vector_Databases_Explained_The_Memory_Layer_of_AI_Applications</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-06_Vector_Databases_Explained_The_Memory_Layer_of_AI_Applications</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-06_Vector_Databases_Explained_The_Memory_Layer_of_AI_Applications</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-06_Vector_Databases_Explained_The_Memory_Layer_of_AI_Applications</guid>
             <pubDate>Fri, 06 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Vector Databases Explained: The Memory Layer of AI Applications
@@ -4337,8 +4335,8 @@ If you're building anything AI-powered, learn this pattern. It's everywhere.
         </item>
         <item>
             <title><![CDATA[React 19 Deep Dive: The Features Actually Worth Your Attention]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-05_React_19_Deep_Dive_The_Features_Actually_Worth_Your_Attention</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-05_React_19_Deep_Dive_The_Features_Actually_Worth_Your_Attention</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-05_React_19_Deep_Dive_The_Features_Actually_Worth_Your_Attention</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-05_React_19_Deep_Dive_The_Features_Actually_Worth_Your_Attention</guid>
             <pubDate>Thu, 05 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # React 19 Deep Dive: The Features Actually Worth Your Attention
@@ -4462,8 +4460,8 @@ It's a meaningful shift in mental model. The learning curve is worth it.
         </item>
         <item>
             <title><![CDATA[Memory Market Q1 2026: RAM Price Trends and What's Driving Them]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-04_Memory_Market_Q1_2026_RAM_Price_Trends_and_Whats_Driving_Them</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-04_Memory_Market_Q1_2026_RAM_Price_Trends_and_Whats_Driving_Them</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-04_Memory_Market_Q1_2026_RAM_Price_Trends_and_Whats_Driving_Them</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-04_Memory_Market_Q1_2026_RAM_Price_Trends_and_Whats_Driving_Them</guid>
             <pubDate>Wed, 04 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Memory Market Q1 2026: RAM Price Trends and What's Driving Them
@@ -4537,8 +4535,8 @@ DDR5 early adopters upgrading to DDR6 platforms will be selling 2x16GB DDR5-5200
         </item>
         <item>
             <title><![CDATA[Buffer Overflow Attacks: The Classic Vulnerability Still Causing Havoc]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-03_Buffer_Overflow_Attacks_The_Classic_Vulnerability_Still_Causing_Havoc</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-03_Buffer_Overflow_Attacks_The_Classic_Vulnerability_Still_Causing_Havoc</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-03_Buffer_Overflow_Attacks_The_Classic_Vulnerability_Still_Causing_Havoc</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-03_Buffer_Overflow_Attacks_The_Classic_Vulnerability_Still_Causing_Havoc</guid>
             <pubDate>Tue, 03 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Buffer Overflow Attacks: The Classic Vulnerability Still Causing Havoc
@@ -4642,8 +4640,8 @@ Keeping these patched is your buffer overflow defense.
         </item>
         <item>
             <title><![CDATA[AI Model Comparison 2026: Which Model for Which Task?]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-02_AI_Model_Comparison_2026_Which_Model_for_Which_Task</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-02_AI_Model_Comparison_2026_Which_Model_for_Which_Task</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-02_AI_Model_Comparison_2026_Which_Model_for_Which_Task</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-02_AI_Model_Comparison_2026_Which_Model_for_Which_Task</guid>
             <pubDate>Mon, 02 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # AI Model Comparison 2026: Which Model for Which Task?
@@ -4732,8 +4730,8 @@ The "best" model shifts every quarter. Your architecture shouldn't require rewri
         </item>
         <item>
             <title><![CDATA[Turborepo and Monorepos: The Architecture Every Growing Team Needs]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-03-01_Turborepo_and_Monorepos_The_Architecture_Every_Growing_Team_Needs</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-03-01_Turborepo_and_Monorepos_The_Architecture_Every_Growing_Team_Needs</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-03-01_Turborepo_and_Monorepos_The_Architecture_Every_Growing_Team_Needs</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-03-01_Turborepo_and_Monorepos_The_Architecture_Every_Growing_Team_Needs</guid>
             <pubDate>Sun, 01 Mar 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Turborepo and Monorepos: The Architecture Every Growing Team Needs
@@ -4859,8 +4857,8 @@ For teams of 2+, the initial setup cost pays back within the first cross-repo ch
         </item>
         <item>
             <title><![CDATA[February 2026 Tech Roundup: AI Moves Fast, RAM Stays Expensive]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-28_February_2026_Tech_Roundup_AI_Moves_Fast_RAM_Stays_Expensive</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-28_February_2026_Tech_Roundup_AI_Moves_Fast_RAM_Stays_Expensive</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-28_February_2026_Tech_Roundup_AI_Moves_Fast_RAM_Stays_Expensive</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-28_February_2026_Tech_Roundup_AI_Moves_Fast_RAM_Stays_Expensive</guid>
             <pubDate>Sat, 28 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # February 2026 Tech Roundup: AI Moves Fast, RAM Stays Expensive
@@ -4922,8 +4920,8 @@ See you in March. Keep shipping. 🚀
         </item>
         <item>
             <title><![CDATA[Senior Dev vs Junior Dev: An Honest Comparison (With Memes)]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-27_Senior_Dev_vs_Junior_Dev_An_Honest_Comparison_With_Memes</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-27_Senior_Dev_vs_Junior_Dev_An_Honest_Comparison_With_Memes</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-27_Senior_Dev_vs_Junior_Dev_An_Honest_Comparison_With_Memes</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-27_Senior_Dev_vs_Junior_Dev_An_Honest_Comparison_With_Memes</guid>
             <pubDate>Fri, 27 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Senior Dev vs Junior Dev: An Honest Comparison (With Memes)
@@ -5011,8 +5009,8 @@ Every senior dev was once a junior dev pushing to main. Some of us still do. �
         </item>
         <item>
             <title><![CDATA[Phishing in 2026: AI Makes It Terrifyingly Good]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-26_Phishing_in_2026_AI_Makes_It_Terrifyingly_Good</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-26_Phishing_in_2026_AI_Makes_It_Terrifyingly_Good</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-26_Phishing_in_2026_AI_Makes_It_Terrifyingly_Good</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-26_Phishing_in_2026_AI_Makes_It_Terrifyingly_Good</guid>
             <pubDate>Thu, 26 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Phishing in 2026: AI Makes It Terrifyingly Good
@@ -5104,8 +5102,8 @@ The best phishing defense is a culture of verification — not embarrassment abo
         </item>
         <item>
             <title><![CDATA[WebSockets vs Server-Sent Events vs Long Polling: Real-Time Architecture Guide]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-25_WebSockets_vs_Server-Sent_Events_vs_Long_Polling_Real-Time_Architecture_Guide</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-25_WebSockets_vs_Server-Sent_Events_vs_Long_Polling_Real-Time_Architecture_Guide</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-25_WebSockets_vs_Server-Sent_Events_vs_Long_Polling_Real-Time_Architecture_Guide</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-25_WebSockets_vs_Server-Sent_Events_vs_Long_Polling_Real-Time_Architecture_Guide</guid>
             <pubDate>Wed, 25 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # WebSockets vs Server-Sent Events vs Long Polling: Real-Time Architecture Guide
@@ -5228,8 +5226,8 @@ Reserve WebSockets for genuinely bidirectional high-frequency use cases (games, 
         </item>
         <item>
             <title><![CDATA[Prompt Engineering in 2026: Techniques That Actually Work]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-24_Prompt_Engineering_in_2026_Techniques_That_Actually_Work</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-24_Prompt_Engineering_in_2026_Techniques_That_Actually_Work</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-24_Prompt_Engineering_in_2026_Techniques_That_Actually_Work</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-24_Prompt_Engineering_in_2026_Techniques_That_Actually_Work</guid>
             <pubDate>Tue, 24 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Prompt Engineering in 2026: Techniques That Actually Work
@@ -5343,15 +5341,14 @@ Prompt engineering is a skill. Practice it. Good prompts are worth as much as th
         </item>
         <item>
             <title><![CDATA[ShadCN vs MUI vs Radix: The React Component Library Showdown]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-23_ShadCN_vs_MUI_vs_Radix_The_React_Component_Library_Showdown</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-23_ShadCN_vs_MUI_vs_Radix_The_React_Component_Library_Showdown</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-23_ShadCN_vs_MUI_vs_Radix_The_React_Component_Library_Showdown</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-23_ShadCN_vs_MUI_vs_Radix_The_React_Component_Library_Showdown</guid>
             <pubDate>Mon, 23 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # ShadCN vs MUI vs Radix: The React Component Library Showdown
 
 Picking a component library is one of the most impactful architecture decisions for a React project. Here's the honest breakdown.
-
-...]]></description>
+...]]></description>
             <content:encoded><![CDATA[
 # ShadCN vs MUI vs Radix: The React Component Library Showdown
 
@@ -5432,8 +5429,8 @@ ShadCN is built ON Radix — the best of both worlds.
         </item>
         <item>
             <title><![CDATA[RAM Price Meme Check: The Most Relatable Hardware Struggles]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-22_RAM_Price_Meme_Check_The_Most_Relatable_Hardware_Struggles</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-22_RAM_Price_Meme_Check_The_Most_Relatable_Hardware_Struggles</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-22_RAM_Price_Meme_Check_The_Most_Relatable_Hardware_Struggles</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-22_RAM_Price_Meme_Check_The_Most_Relatable_Hardware_Struggles</guid>
             <pubDate>Sun, 22 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # RAM Price Meme Check: The Most Relatable Hardware Struggles
@@ -5544,16 +5541,15 @@ The DDR4 deal is remarkable right now. If your platform accepts it, strongly con
         </item>
         <item>
             <title><![CDATA[Supply Chain Attacks: The Threat Hiding in Your package.json]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-21_Supply_Chain_Attacks_The_Threat_Hiding_in_Your_packagejson</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-21_Supply_Chain_Attacks_The_Threat_Hiding_in_Your_packagejson</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-21_Supply_Chain_Attacks_The_Threat_Hiding_in_Your_packagejson</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-21_Supply_Chain_Attacks_The_Threat_Hiding_in_Your_packagejson</guid>
             <pubDate>Sat, 21 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Supply Chain Attacks: The Threat Hiding in Your package.json
 
 Your application is only as secure as its least secure dependency. And you have 1,200 of them.
 
-## What Is a Supply Chain Attack?
-...]]></description>
+## What Is a Supply Chain Attack?...]]></description>
             <content:encoded><![CDATA[
 # Supply Chain Attacks: The Threat Hiding in Your package.json
 
@@ -5651,8 +5647,8 @@ You cannot personally audit 1,200 dependencies. Automated tooling is the only re
         </item>
         <item>
             <title><![CDATA[Claude AI's New Features: What Anthropic Has Been Building]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-20_Claude_AIs_New_Features_What_Anthropic_Has_Been_Building</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-20_Claude_AIs_New_Features_What_Anthropic_Has_Been_Building</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-20_Claude_AIs_New_Features_What_Anthropic_Has_Been_Building</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-20_Claude_AIs_New_Features_What_Anthropic_Has_Been_Building</guid>
             <pubDate>Fri, 20 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Claude AI's New Features: What Anthropic Has Been Building
@@ -5738,8 +5734,8 @@ The gap between capability and reliability is narrowing faster than the gap betw
         </item>
         <item>
             <title><![CDATA[Edge Computing Explained: Why Your Code Is Moving Closer to Users]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-19_Edge_Computing_Explained_Why_Your_Code_Is_Moving_Closer_to_Users</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-19_Edge_Computing_Explained_Why_Your_Code_Is_Moving_Closer_to_Users</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-19_Edge_Computing_Explained_Why_Your_Code_Is_Moving_Closer_to_Users</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-19_Edge_Computing_Explained_Why_Your_Code_Is_Moving_Closer_to_Users</guid>
             <pubDate>Thu, 19 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Edge Computing Explained: Why Your Code Is Moving Closer to Users
@@ -5845,8 +5841,8 @@ Edge is a tool, not a default architecture. Apply it where latency actually matt
         </item>
         <item>
             <title><![CDATA[Meme Tuesday: When the Intern Pushes to Main]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-18_Meme_Tuesday_When_the_Intern_Pushes_to_Main</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-18_Meme_Tuesday_When_the_Intern_Pushes_to_Main</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-18_Meme_Tuesday_When_the_Intern_Pushes_to_Main</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-18_Meme_Tuesday_When_the_Intern_Pushes_to_Main</guid>
             <pubDate>Wed, 18 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Meme Tuesday: When the Intern Pushes to Main
@@ -5964,8 +5960,8 @@ Stay debugging, stay caffeinated. 🧃
         </item>
         <item>
             <title><![CDATA[OWASP Top 10 2025: What Every Developer Must Know]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-17_OWASP_Top_10_2025_What_Every_Developer_Must_Know</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-17_OWASP_Top_10_2025_What_Every_Developer_Must_Know</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-17_OWASP_Top_10_2025_What_Every_Developer_Must_Know</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-17_OWASP_Top_10_2025_What_Every_Developer_Must_Know</guid>
             <pubDate>Tue, 17 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # OWASP Top 10 2025: What Every Developer Must Know
@@ -6070,8 +6066,8 @@ Know these. Build with them in mind from day one.
         </item>
         <item>
             <title><![CDATA[LLM Fine-Tuning Explained: When and How to Customize AI Models]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-16_LLM_Fine-Tuning_Explained_When_and_How_to_Customize_AI_Models</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-16_LLM_Fine-Tuning_Explained_When_and_How_to_Customize_AI_Models</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-16_LLM_Fine-Tuning_Explained_When_and_How_to_Customize_AI_Models</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-16_LLM_Fine-Tuning_Explained_When_and_How_to_Customize_AI_Models</guid>
             <pubDate>Mon, 16 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # LLM Fine-Tuning Explained: When and How to Customize AI Models
@@ -6157,8 +6153,8 @@ Fine-tuning is a last resort for when everything else doesn't achieve the qualit
         </item>
         <item>
             <title><![CDATA[Deno 2.0: The Node.js Competitor Worth Watching]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-15_Deno_20_The_Nodejs_Competitor_Worth_Watching</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-15_Deno_20_The_Nodejs_Competitor_Worth_Watching</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-15_Deno_20_The_Nodejs_Competitor_Worth_Watching</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-15_Deno_20_The_Nodejs_Competitor_Worth_Watching</guid>
             <pubDate>Sun, 15 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Deno 2.0: The Node.js Competitor Worth Watching
@@ -6259,8 +6255,8 @@ deno run https://deno.land/std/examples/welcome.ts
         </item>
         <item>
             <title><![CDATA[A Valentine to the Code That Made Us Who We Are]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-14_A_Valentine_to_the_Code_That_Made_Us_Who_We_Are</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-14_A_Valentine_to_the_Code_That_Made_Us_Who_We_Are</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-14_A_Valentine_to_the_Code_That_Made_Us_Who_We_Are</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-14_A_Valentine_to_the_Code_That_Made_Us_Who_We_Are</guid>
             <pubDate>Sat, 14 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # A Valentine to the Code That Made Us Who We Are
@@ -6338,8 +6334,8 @@ Now go outside. Touch grass. Have dinner with someone. The code will be there to
         </item>
         <item>
             <title><![CDATA[DDR6 RAM Officially Announced: What You Need to Know]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-13_DDR6_RAM_Officially_Announced_What_You_Need_to_Know</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-13_DDR6_RAM_Officially_Announced_What_You_Need_to_Know</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-13_DDR6_RAM_Officially_Announced_What_You_Need_to_Know</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-13_DDR6_RAM_Officially_Announced_What_You_Need_to_Know</guid>
             <pubDate>Fri, 13 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # DDR6 RAM Officially Announced: What You Need to Know
@@ -6408,8 +6404,8 @@ If your build is 6+ months out: DDR6 systems might be available. Watch the platf
         </item>
         <item>
             <title><![CDATA[XSS Attacks Are Still Everywhere in 2026: How to Actually Stop Them]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-12_XSS_Attacks_Are_Still_Everywhere_in_2026_How_to_Actually_Stop_Them</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-12_XSS_Attacks_Are_Still_Everywhere_in_2026_How_to_Actually_Stop_Them</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-12_XSS_Attacks_Are_Still_Everywhere_in_2026_How_to_Actually_Stop_Them</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-12_XSS_Attacks_Are_Still_Everywhere_in_2026_How_to_Actually_Stop_Them</guid>
             <pubDate>Thu, 12 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # XSS Attacks Are Still Everywhere in 2026: How to Actually Stop Them
@@ -6521,8 +6517,8 @@ If an alert fires, you have a vulnerability. Fix before you ship.
         </item>
         <item>
             <title><![CDATA[GitHub Copilot vs Cursor: The AI IDE Wars]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-11_GitHub_Copilot_vs_Cursor_The_AI_IDE_Wars</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-11_GitHub_Copilot_vs_Cursor_The_AI_IDE_Wars</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-11_GitHub_Copilot_vs_Cursor_The_AI_IDE_Wars</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-11_GitHub_Copilot_vs_Cursor_The_AI_IDE_Wars</guid>
             <pubDate>Wed, 11 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # GitHub Copilot vs Cursor: The AI IDE Wars
@@ -6609,8 +6605,8 @@ Try both. They offer free trials.
         </item>
         <item>
             <title><![CDATA[Redis vs Memcached in 2026: Caching Architecture Decisions]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-10_Redis_vs_Memcached_in_2026_Caching_Architecture_Decisions</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-10_Redis_vs_Memcached_in_2026_Caching_Architecture_Decisions</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-10_Redis_vs_Memcached_in_2026_Caching_Architecture_Decisions</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-10_Redis_vs_Memcached_in_2026_Caching_Architecture_Decisions</guid>
             <pubDate>Tue, 10 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Redis vs Memcached in 2026: Caching Architecture Decisions
@@ -6714,8 +6710,8 @@ async function getUserWithCache(id: string) {
         </item>
         <item>
             <title><![CDATA[Stack Overflow Is Changing — What It Means for Developers]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-09_Stack_Overflow_Is_Changing__What_It_Means_for_Developers</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-09_Stack_Overflow_Is_Changing__What_It_Means_for_Developers</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-09_Stack_Overflow_Is_Changing__What_It_Means_for_Developers</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-09_Stack_Overflow_Is_Changing__What_It_Means_for_Developers</guid>
             <pubDate>Mon, 09 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Stack Overflow Is Changing — What It Means for Developers
@@ -6781,8 +6777,8 @@ Whatever replaces it will need to figure out knowledge curation and attribution.
         </item>
         <item>
             <title><![CDATA[Penetration Testing Basics: Understanding How Ethical Hackers Think]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-08_Penetration_Testing_Basics_Understanding_How_Ethical_Hackers_Think</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-08_Penetration_Testing_Basics_Understanding_How_Ethical_Hackers_Think</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-08_Penetration_Testing_Basics_Understanding_How_Ethical_Hackers_Think</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-08_Penetration_Testing_Basics_Understanding_How_Ethical_Hackers_Think</guid>
             <pubDate>Sun, 08 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Penetration Testing Basics: Understanding How Ethical Hackers Think
@@ -6890,8 +6886,8 @@ Never test systems you don't have permission to test.
         </item>
         <item>
             <title><![CDATA[Open Source AI Models in 2026: Llama, Mistral, and the Free Tier Revolution]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-07_Open_Source_AI_Models_in_2026_Llama_Mistral_and_the_Free_Tier_Revolution</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-07_Open_Source_AI_Models_in_2026_Llama_Mistral_and_the_Free_Tier_Revolution</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-07_Open_Source_AI_Models_in_2026_Llama_Mistral_and_the_Free_Tier_Revolution</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-07_Open_Source_AI_Models_in_2026_Llama_Mistral_and_the_Free_Tier_Revolution</guid>
             <pubDate>Sat, 07 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Open Source AI Models in 2026: Llama, Mistral, and the Free Tier Revolution
@@ -6970,8 +6966,8 @@ Open source AI has genuinely arrived.
         </item>
         <item>
             <title><![CDATA[Svelte 5 Runes: The Most Elegant Reactivity System in Frontend]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-06_Svelte_5_Runes_The_Most_Elegant_Reactivity_System_in_Frontend</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-06_Svelte_5_Runes_The_Most_Elegant_Reactivity_System_in_Frontend</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-06_Svelte_5_Runes_The_Most_Elegant_Reactivity_System_in_Frontend</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-06_Svelte_5_Runes_The_Most_Elegant_Reactivity_System_in_Frontend</guid>
             <pubDate>Fri, 06 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Svelte 5 Runes: The Most Elegant Reactivity System in Frontend
@@ -7058,8 +7054,8 @@ The rune system makes Svelte 5 genuinely enjoyable to write. Worth trying on you
         </item>
         <item>
             <title><![CDATA[Why Is RAM Still Expensive? Q1 2026 Deep Dive]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-05_Why_Is_RAM_Still_Expensive_Q1_2026_Deep_Dive</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-05_Why_Is_RAM_Still_Expensive_Q1_2026_Deep_Dive</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-05_Why_Is_RAM_Still_Expensive_Q1_2026_Deep_Dive</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-05_Why_Is_RAM_Still_Expensive_Q1_2026_Deep_Dive</guid>
             <pubDate>Thu, 05 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Why Is RAM Still Expensive? Q1 2026 Deep Dive
@@ -7127,8 +7123,8 @@ Buy DDR4 systems used if on a tight budget. Wait for Q4 2026 if you can. Don't o
         </item>
         <item>
             <title><![CDATA[AI in Cybersecurity: Both Sides of the Sword]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-04_AI_in_Cybersecurity_Both_Sides_of_the_Sword</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-04_AI_in_Cybersecurity_Both_Sides_of_the_Sword</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-04_AI_in_Cybersecurity_Both_Sides_of_the_Sword</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-04_AI_in_Cybersecurity_Both_Sides_of_the_Sword</guid>
             <pubDate>Wed, 04 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # AI in Cybersecurity: Both Sides of the Sword
@@ -7199,8 +7195,8 @@ Security professionals who understand AI will be in extremely high demand for th
         </item>
         <item>
             <title><![CDATA[Kubernetes for Web Developers: What You Actually Need to Know]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-03_Kubernetes_for_Web_Developers_What_You_Actually_Need_to_Know</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-03_Kubernetes_for_Web_Developers_What_You_Actually_Need_to_Know</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-03_Kubernetes_for_Web_Developers_What_You_Actually_Need_to_Know</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-03_Kubernetes_for_Web_Developers_What_You_Actually_Need_to_Know</guid>
             <pubDate>Tue, 03 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Kubernetes for Web Developers: What You Actually Need to Know
@@ -7307,8 +7303,8 @@ You probably don't need to set up k8s yourself. Vercel, Railway, Render, and man
         </item>
         <item>
             <title><![CDATA[Groundhog Day Edition: The Bugs That Come Back Every Year]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-02_Groundhog_Day_Edition_The_Bugs_That_Come_Back_Every_Year</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-02_Groundhog_Day_Edition_The_Bugs_That_Come_Back_Every_Year</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-02_Groundhog_Day_Edition_The_Bugs_That_Come_Back_Every_Year</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-02_Groundhog_Day_Edition_The_Bugs_That_Come_Back_Every_Year</guid>
             <pubDate>Mon, 02 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Groundhog Day Edition: The Bugs That Come Back Every Year
@@ -7405,8 +7401,8 @@ Or you'll fix it again next Groundhog Day. Both are valid outcomes.
         </item>
         <item>
             <title><![CDATA[GraphQL vs REST in 2026: Has GraphQL Won Yet?]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-02-01_GraphQL_vs_REST_in_2026_Has_GraphQL_Won_Yet</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-02-01_GraphQL_vs_REST_in_2026_Has_GraphQL_Won_Yet</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-02-01_GraphQL_vs_REST_in_2026_Has_GraphQL_Won_Yet</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-02-01_GraphQL_vs_REST_in_2026_Has_GraphQL_Won_Yet</guid>
             <pubDate>Sun, 01 Feb 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # GraphQL vs REST in 2026: Has GraphQL Won Yet?
@@ -7505,8 +7501,8 @@ There's no winner. There's the right tool for your context.
         </item>
         <item>
             <title><![CDATA[January 2026 Dev Roundup: Everything That Mattered This Month]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-31_January_2026_Dev_Roundup_Everything_That_Mattered_This_Month</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-31_January_2026_Dev_Roundup_Everything_That_Mattered_This_Month</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-31_January_2026_Dev_Roundup_Everything_That_Mattered_This_Month</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-31_January_2026_Dev_Roundup_Everything_That_Mattered_This_Month</guid>
             <pubDate>Sat, 31 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # January 2026 Dev Roundup: Everything That Mattered This Month
@@ -7573,8 +7569,8 @@ See you in February. Keep shipping.
         </item>
         <item>
             <title><![CDATA[MongoDB vs PostgreSQL in 2026: Which One Should You Actually Use?]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-30_MongoDB_vs_PostgreSQL_in_2026_Which_One_Should_You_Actually_Use</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-30_MongoDB_vs_PostgreSQL_in_2026_Which_One_Should_You_Actually_Use</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-30_MongoDB_vs_PostgreSQL_in_2026_Which_One_Should_You_Actually_Use</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-30_MongoDB_vs_PostgreSQL_in_2026_Which_One_Should_You_Actually_Use</guid>
             <pubDate>Fri, 30 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # MongoDB vs PostgreSQL in 2026: Which One Should You Actually Use?
@@ -7671,8 +7667,8 @@ The days of choosing MongoDB because it's "more flexible" are mostly over. Postg
         </item>
         <item>
             <title><![CDATA[The 10x Developer Myth — And What Actually Makes a Great Dev]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-29_The_10x_Developer_Myth__And_What_Actually_Makes_a_Great_Dev</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-29_The_10x_Developer_Myth__And_What_Actually_Makes_a_Great_Dev</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-29_The_10x_Developer_Myth__And_What_Actually_Makes_a_Great_Dev</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-29_The_10x_Developer_Myth__And_What_Actually_Makes_a_Great_Dev</guid>
             <pubDate>Thu, 29 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # The 10x Developer Myth — And What Actually Makes a Great Dev
@@ -7761,8 +7757,8 @@ Be the developer your team can work with, understand, and extend. That's the act
         </item>
         <item>
             <title><![CDATA[WebAssembly in 2026: Where Is It Actually Being Used?]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-28_WebAssembly_in_2026_Where_Is_It_Actually_Being_Used</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-28_WebAssembly_in_2026_Where_Is_It_Actually_Being_Used</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-28_WebAssembly_in_2026_Where_Is_It_Actually_Being_Used</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-28_WebAssembly_in_2026_Where_Is_It_Actually_Being_Used</guid>
             <pubDate>Wed, 28 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # WebAssembly in 2026: Where Is It Actually Being Used?
@@ -7859,8 +7855,8 @@ Use it when you need it. Don't force it where JavaScript works fine.
         </item>
         <item>
             <title><![CDATA[AI Hallucinations in 2026: Is the Problem Getting Better?]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-27_AI_Hallucinations_in_2026_Is_the_Problem_Getting_Better</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-27_AI_Hallucinations_in_2026_Is_the_Problem_Getting_Better</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-27_AI_Hallucinations_in_2026_Is_the_Problem_Getting_Better</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-27_AI_Hallucinations_in_2026_Is_the_Problem_Getting_Better</guid>
             <pubDate>Tue, 27 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # AI Hallucinations in 2026: Is the Problem Getting Better?
@@ -7933,8 +7929,8 @@ Hallucination is meaningfully reduced but not solved. Treat AI output like you'd
         </item>
         <item>
             <title><![CDATA[Vite vs Webpack in 2026: The Bundler Wars Conclusion]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-26_Vite_vs_Webpack_in_2026_The_Bundler_Wars_Conclusion</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-26_Vite_vs_Webpack_in_2026_The_Bundler_Wars_Conclusion</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-26_Vite_vs_Webpack_in_2026_The_Bundler_Wars_Conclusion</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-26_Vite_vs_Webpack_in_2026_The_Bundler_Wars_Conclusion</guid>
             <pubDate>Mon, 26 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Vite vs Webpack in 2026: The Bundler Wars Conclusion
@@ -8018,8 +8014,8 @@ There's almost no reason to start a new project with Webpack in 2026. Vite is fa
         </item>
         <item>
             <title><![CDATA[Is jQuery Finally Dead in 2026?]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-25_Is_jQuery_Finally_Dead_in_2026</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-25_Is_jQuery_Finally_Dead_in_2026</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-25_Is_jQuery_Finally_Dead_in_2026</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-25_Is_jQuery_Finally_Dead_in_2026</guid>
             <pubDate>Sun, 25 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Is jQuery Finally Dead in 2026?
@@ -8087,8 +8083,8 @@ The declaration of its death has been greatly exaggerated. For 15 years straight
         </item>
         <item>
             <title><![CDATA[Advanced Framer Motion: Scroll Animations, Drag, and Layout Magic]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-24_Advanced_Framer_Motion_Scroll_Animations_Drag_and_Layout_Magic</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-24_Advanced_Framer_Motion_Scroll_Animations_Drag_and_Layout_Magic</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-24_Advanced_Framer_Motion_Scroll_Animations_Drag_and_Layout_Magic</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-24_Advanced_Framer_Motion_Scroll_Animations_Drag_and_Layout_Magic</guid>
             <pubDate>Sat, 24 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Advanced Framer Motion: Scroll Animations, Drag, and Layout Magic
@@ -8224,8 +8220,8 @@ Framer Motion rewards experimentation. The API surface is large but discoverable
         </item>
         <item>
             <title><![CDATA[RAM at Record Highs: A Developer's Survival Guide]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-23_RAM_at_Record_Highs_A_Developers_Survival_Guide</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-23_RAM_at_Record_Highs_A_Developers_Survival_Guide</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-23_RAM_at_Record_Highs_A_Developers_Survival_Guide</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-23_RAM_at_Record_Highs_A_Developers_Survival_Guide</guid>
             <pubDate>Fri, 23 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # RAM at Record Highs: A Developer's Survival Guide
@@ -8309,8 +8305,8 @@ $10-20/month for a cloud dev environment might be cheaper than buying RAM right 
         </item>
         <item>
             <title><![CDATA[SQL Injection Is Still Wrecking Apps in 2026 — Here's Why]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-22_SQL_Injection_Is_Still_Wrecking_Apps_in_2026__Heres_Why</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-22_SQL_Injection_Is_Still_Wrecking_Apps_in_2026__Heres_Why</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-22_SQL_Injection_Is_Still_Wrecking_Apps_in_2026__Heres_Why</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-22_SQL_Injection_Is_Still_Wrecking_Apps_in_2026__Heres_Why</guid>
             <pubDate>Thu, 22 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # SQL Injection Is Still Wrecking Apps in 2026 — Here's Why
@@ -8408,8 +8404,8 @@ If sqlmap finds something, fix it before someone else does.
         </item>
         <item>
             <title><![CDATA[Claude AI vs GPT-4o: An Honest Developer's Comparison]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-21_Claude_AI_vs_GPT-4o_An_Honest_Developers_Comparison</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-21_Claude_AI_vs_GPT-4o_An_Honest_Developers_Comparison</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-21_Claude_AI_vs_GPT-4o_An_Honest_Developers_Comparison</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-21_Claude_AI_vs_GPT-4o_An_Honest_Developers_Comparison</guid>
             <pubDate>Wed, 21 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Claude AI vs GPT-4o: An Honest Developer's Comparison
@@ -8485,8 +8481,8 @@ Don't be loyal to a model. Be loyal to good output.
         </item>
         <item>
             <title><![CDATA[Docker for Web Developers: From Zero to Containerized]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-20_Docker_for_Web_Developers_From_Zero_to_Containerized</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-20_Docker_for_Web_Developers_From_Zero_to_Containerized</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-20_Docker_for_Web_Developers_From_Zero_to_Containerized</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-20_Docker_for_Web_Developers_From_Zero_to_Containerized</guid>
             <pubDate>Tue, 20 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Docker for Web Developers: From Zero to Containerized
@@ -8619,8 +8615,8 @@ Learning Docker is a one-time investment that pays dividends forever. Spend a we
         </item>
         <item>
             <title><![CDATA[npm Install Takes Forever? Here's Why (And Fixes)]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-19_npm_Install_Takes_Forever_Heres_Why_And_Fixes</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-19_npm_Install_Takes_Forever_Heres_Why_And_Fixes</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-19_npm_Install_Takes_Forever_Heres_Why_And_Fixes</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-19_npm_Install_Takes_Forever_Heres_Why_And_Fixes</guid>
             <pubDate>Mon, 19 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # npm Install Takes Forever? Here's Why (And Fixes)
@@ -8723,8 +8719,8 @@ The npm slowness is a solved problem — you just have to opt into the solution.
         </item>
         <item>
             <title><![CDATA[Tailwind CSS v4 — What Changed and Is It Worth Upgrading?]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-18_Tailwind_CSS_v4__What_Changed_and_Is_It_Worth_Upgrading</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-18_Tailwind_CSS_v4__What_Changed_and_Is_It_Worth_Upgrading</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-18_Tailwind_CSS_v4__What_Changed_and_Is_It_Worth_Upgrading</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-18_Tailwind_CSS_v4__What_Changed_and_Is_It_Worth_Upgrading</guid>
             <pubDate>Sun, 18 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Tailwind CSS v4 — What Changed and Is It Worth Upgrading?
@@ -8818,8 +8814,8 @@ The codemod handles most of it automatically. Manual fixes needed for custom plu
         </item>
         <item>
             <title><![CDATA[Git Tricks Every Developer Should Know in 2026]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-17_Git_Tricks_Every_Developer_Should_Know_in_2026</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-17_Git_Tricks_Every_Developer_Should_Know_in_2026</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-17_Git_Tricks_Every_Developer_Should_Know_in_2026</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-17_Git_Tricks_Every_Developer_Should_Know_in_2026</guid>
             <pubDate>Sat, 17 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Git Tricks Every Developer Should Know in 2026
@@ -8928,8 +8924,8 @@ git config --global alias.lg "log --oneline --graph --decorate --all"
         </item>
         <item>
             <title><![CDATA[The State of LLMs in 2026: GPT-5, Claude, Gemini — Where Are We?]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-16_The_State_of_LLMs_in_2026_GPT-5_Claude_Gemini__Where_Are_We</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-16_The_State_of_LLMs_in_2026_GPT-5_Claude_Gemini__Where_Are_We</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-16_The_State_of_LLMs_in_2026_GPT-5_Claude_Gemini__Where_Are_We</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-16_The_State_of_LLMs_in_2026_GPT-5_Claude_Gemini__Where_Are_We</guid>
             <pubDate>Fri, 16 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # The State of LLMs in 2026: GPT-5, Claude, Gemini — Where Are We?
@@ -8998,8 +8994,8 @@ Long-context models (1M+ tokens becoming standard), multimodal agents (see + act
         </item>
         <item>
             <title><![CDATA[Vercel vs Netlify vs Cloudflare Pages: Which Deployment Platform in 2026?]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-15_Vercel_vs_Netlify_vs_Cloudflare_Pages_Which_Deployment_Platform_in_2026</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-15_Vercel_vs_Netlify_vs_Cloudflare_Pages_Which_Deployment_Platform_in_2026</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-15_Vercel_vs_Netlify_vs_Cloudflare_Pages_Which_Deployment_Platform_in_2026</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-15_Vercel_vs_Netlify_vs_Cloudflare_Pages_Which_Deployment_Platform_in_2026</guid>
             <pubDate>Thu, 15 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Vercel vs Netlify vs Cloudflare Pages: Which Deployment Platform in 2026?
@@ -9072,8 +9068,8 @@ None of them are wrong. Pick based on your budget and stack.
         </item>
         <item>
             <title><![CDATA[Zero-Day Vulnerabilities 2025 Recap: The Worst Ones and What We Learned]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-14_Zero-Day_Vulnerabilities_2025_Recap_The_Worst_Ones_and_What_We_Learned</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-14_Zero-Day_Vulnerabilities_2025_Recap_The_Worst_Ones_and_What_We_Learned</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-14_Zero-Day_Vulnerabilities_2025_Recap_The_Worst_Ones_and_What_We_Learned</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-14_Zero-Day_Vulnerabilities_2025_Recap_The_Worst_Ones_and_What_We_Learned</guid>
             <pubDate>Wed, 14 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Zero-Day Vulnerabilities 2025 Recap: The Worst Ones and What We Learned
@@ -9147,8 +9143,8 @@ Boring, unsexy, effective.
         </item>
         <item>
             <title><![CDATA[DDR5 vs DDR6: What the RAM Transition Means for Your Wallet]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-13_DDR5_vs_DDR6_What_the_RAM_Transition_Means_for_Your_Wallet</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-13_DDR5_vs_DDR6_What_the_RAM_Transition_Means_for_Your_Wallet</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-13_DDR5_vs_DDR6_What_the_RAM_Transition_Means_for_Your_Wallet</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-13_DDR5_vs_DDR6_What_the_RAM_Transition_Means_for_Your_Wallet</guid>
             <pubDate>Tue, 13 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # DDR5 vs DDR6: What the RAM Transition Means for Your Wallet
@@ -9213,8 +9209,8 @@ Every H100 cluster deployed is driving up the price of your gaming PC RAM. Wild 
         </item>
         <item>
             <title><![CDATA[Rust Is Coming for JavaScript's Job — And That's Fine]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-12_Rust_Is_Coming_for_JavaScripts_Job__And_Thats_Fine</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-12_Rust_Is_Coming_for_JavaScripts_Job__And_Thats_Fine</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-12_Rust_Is_Coming_for_JavaScripts_Job__And_Thats_Fine</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-12_Rust_Is_Coming_for_JavaScripts_Job__And_Thats_Fine</guid>
             <pubDate>Mon, 12 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Rust Is Coming for JavaScript's Job — And That's Fine
@@ -9300,8 +9296,8 @@ Best of both worlds.
         </item>
         <item>
             <title><![CDATA[CSS Grid vs Flexbox in 2026: Stop Fighting, Use Both]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-11_CSS_Grid_vs_Flexbox_in_2026_Stop_Fighting_Use_Both</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-11_CSS_Grid_vs_Flexbox_in_2026_Stop_Fighting_Use_Both</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-11_CSS_Grid_vs_Flexbox_in_2026_Stop_Fighting_Use_Both</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-11_CSS_Grid_vs_Flexbox_in_2026_Stop_Fighting_Use_Both</guid>
             <pubDate>Sun, 11 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # CSS Grid vs Flexbox in 2026: Stop Fighting, Use Both
@@ -9419,8 +9415,8 @@ Know your tools. Use the right one. Both are good.
         </item>
         <item>
             <title><![CDATA[AI Coding Assistants in 2026: Cursor vs Copilot vs Claude — Honest Comparison]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-10_AI_Coding_Assistants_in_2026_Cursor_vs_Copilot_vs_Claude__Honest_Comparison</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-10_AI_Coding_Assistants_in_2026_Cursor_vs_Copilot_vs_Claude__Honest_Comparison</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-10_AI_Coding_Assistants_in_2026_Cursor_vs_Copilot_vs_Claude__Honest_Comparison</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-10_AI_Coding_Assistants_in_2026_Cursor_vs_Copilot_vs_Claude__Honest_Comparison</guid>
             <pubDate>Sat, 10 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # AI Coding Assistants in 2026: Cursor vs Copilot vs Claude — Honest Comparison
@@ -9484,8 +9480,8 @@ The real answer? Use all three. They're not mutually exclusive.
         </item>
         <item>
             <title><![CDATA[Next.js 15 Features Every Developer Should Know]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-09_Nextjs_15_Features_Every_Developer_Should_Know</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-09_Nextjs_15_Features_Every_Developer_Should_Know</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-09_Nextjs_15_Features_Every_Developer_Should_Know</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-09_Nextjs_15_Features_Every_Developer_Should_Know</guid>
             <pubDate>Fri, 09 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Next.js 15 Features Every Developer Should Know
@@ -9587,8 +9583,8 @@ Next.js 15 is a solid release. The caching changes especially make the mental mo
         </item>
         <item>
             <title><![CDATA[React Server Components: A Deep Dive Into the Future of React]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-08_React_Server_Components_A_Deep_Dive_Into_the_Future_of_React</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-08_React_Server_Components_A_Deep_Dive_Into_the_Future_of_React</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-08_React_Server_Components_A_Deep_Dive_Into_the_Future_of_React</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-08_React_Server_Components_A_Deep_Dive_Into_the_Future_of_React</guid>
             <pubDate>Thu, 08 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # React Server Components: A Deep Dive Into the Future of React
@@ -9674,8 +9670,8 @@ This is not incremental improvement. It's architectural shift.
         </item>
         <item>
             <title><![CDATA[Meme Wednesday: Developer Struggles We All Know Too Well]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-07_Meme_Wednesday_Developer_Struggles_We_All_Know_Too_Well</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-07_Meme_Wednesday_Developer_Struggles_We_All_Know_Too_Well</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-07_Meme_Wednesday_Developer_Struggles_We_All_Know_Too_Well</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-07_Meme_Wednesday_Developer_Struggles_We_All_Know_Too_Well</guid>
             <pubDate>Wed, 07 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Meme Wednesday: Developer Struggles We All Know Too Well
@@ -9770,16 +9766,15 @@ Stay sane out there. We're all in this together. 😅
         </item>
         <item>
             <title><![CDATA[Cybersecurity Trends to Watch in 2026]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-06_Cybersecurity_Trends_to_Watch_in_2026</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-06_Cybersecurity_Trends_to_Watch_in_2026</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-06_Cybersecurity_Trends_to_Watch_in_2026</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-06_Cybersecurity_Trends_to_Watch_in_2026</guid>
             <pubDate>Tue, 06 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Cybersecurity Trends to Watch in 2026
 
 The threat landscape is evolving faster than most security teams can adapt. Here's what's actually changing in 2026.
 
-## 1. AI-Powered Phishing at Scale
-...]]></description>
+## 1. AI-Powered Phishing at Scale...]]></description>
             <content:encoded><![CDATA[
 # Cybersecurity Trends to Watch in 2026
 
@@ -9843,8 +9838,8 @@ The basics still matter more than the fancy threats.
         </item>
         <item>
             <title><![CDATA[TypeScript 6.0: What's New and Why It Matters]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-05_TypeScript_60_Whats_New_and_Why_It_Matters</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-05_TypeScript_60_Whats_New_and_Why_It_Matters</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-05_TypeScript_60_Whats_New_and_Why_It_Matters</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-05_TypeScript_60_Whats_New_and_Why_It_Matters</guid>
             <pubDate>Mon, 05 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # TypeScript 6.0: What's New and Why It Matters
@@ -9922,8 +9917,8 @@ TypeScript keeps getting better. The learning curve keeps getting steeper too �
         </item>
         <item>
             <title><![CDATA[RAM Prices Are Skyrocketing in 2026 — Here's Why You're Paying More]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-04_RAM_Prices_Are_Skyrocketing_in_2026__Heres_Why_Youre_Paying_More</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-04_RAM_Prices_Are_Skyrocketing_in_2026__Heres_Why_Youre_Paying_More</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-04_RAM_Prices_Are_Skyrocketing_in_2026__Heres_Why_Youre_Paying_More</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-04_RAM_Prices_Are_Skyrocketing_in_2026__Heres_Why_Youre_Paying_More</guid>
             <pubDate>Sun, 04 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # RAM Prices Are Skyrocketing in 2026 — Here's Why You're Paying More
@@ -9980,8 +9975,8 @@ The RAM market is always cyclical. But this cycle is being turbocharged by AI. P
         </item>
         <item>
             <title><![CDATA[AI Agents Are Everywhere in 2026 — Here's What That Actually Means]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-03_AI_Agents_Are_Everywhere_in_2026__Heres_What_That_Actually_Means</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-03_AI_Agents_Are_Everywhere_in_2026__Heres_What_That_Actually_Means</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-03_AI_Agents_Are_Everywhere_in_2026__Heres_What_That_Actually_Means</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-03_AI_Agents_Are_Everywhere_in_2026__Heres_What_That_Actually_Means</guid>
             <pubDate>Sat, 03 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # AI Agents Are Everywhere in 2026 — Here's What That Actually Means
@@ -10045,8 +10040,8 @@ Multi-agent orchestration — multiple specialized agents collaborating — is t
         </item>
         <item>
             <title><![CDATA[Bun vs Node.js in 2026: Is It Finally Time to Switch?]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-02_Bun_vs_Nodejs_in_2026_Is_It_Finally_Time_to_Switch</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-02_Bun_vs_Nodejs_in_2026_Is_It_Finally_Time_to_Switch</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-02_Bun_vs_Nodejs_in_2026_Is_It_Finally_Time_to_Switch</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-02_Bun_vs_Nodejs_in_2026_Is_It_Finally_Time_to_Switch</guid>
             <pubDate>Fri, 02 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # Bun vs Node.js in 2026: Is It Finally Time to Switch?
@@ -10112,8 +10107,8 @@ Bun is not a gimmick anymore. It's genuinely good. Node isn't going anywhere —
         </item>
         <item>
             <title><![CDATA[2026 Dev Resolutions: Skills Every Developer Should Level Up This Year]]></title>
-            <link>https://thisisvivek.vercel.app/posts/2026-01-01_2026_Dev_Resolutions_Skills_Every_Developer_Should_Level_Up_This_Year</link>
-            <guid>https://thisisvivek.vercel.app/posts/2026-01-01_2026_Dev_Resolutions_Skills_Every_Developer_Should_Level_Up_This_Year</guid>
+            <link>https://blogs.thisisvivek.in/posts/2026-01-01_2026_Dev_Resolutions_Skills_Every_Developer_Should_Level_Up_This_Year</link>
+            <guid>https://blogs.thisisvivek.in/posts/2026-01-01_2026_Dev_Resolutions_Skills_Every_Developer_Should_Level_Up_This_Year</guid>
             <pubDate>Thu, 01 Jan 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[
 # 2026 Dev Resolutions: Skills Every Developer Should Level Up This Year
