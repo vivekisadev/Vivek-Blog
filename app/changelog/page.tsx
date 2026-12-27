@@ -14,7 +14,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo"
 export const dynamic = 'force-static'
 export const revalidate = false 
 
-const changelogOgImage = `${SITE_URL}/api/og.png?title=${encodeURIComponent("Changelog & Architecture Fixes")}&excerpt=${encodeURIComponent("Engineering changelog and architecture updates by Vivek Verma.")}&tags=architecture`
+const changelogOgImage = `${SITE_URL}/og/changelog.jpg`
 
 export const metadata: Metadata = {
   title: 'Changelog',
@@ -25,10 +25,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Changelog | ${SITE_NAME}`,
     description: "Engineering changelog and architecture updates by Vivek Verma.",
-    images: [{ url: changelogOgImage, width: 1200, height: 630, alt: `Changelog | ${SITE_NAME}` }],
+    images: [{ url: changelogOgImage, secureUrl: changelogOgImage, width: 1800, height: 945, alt: `Changelog | ${SITE_NAME}`, type: 'image/jpeg' }],
   },
   twitter: {
     card: 'summary_large_image',
+    site: '@vivekisadev',
+    creator: '@vivekisadev',
     title: `Changelog | ${SITE_NAME}`,
     description: "Engineering changelog and architecture updates by Vivek Verma.",
     images: [changelogOgImage],

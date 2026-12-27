@@ -6,7 +6,7 @@ import Loading from '@/app/loading'
 import prisma from "@/lib/prisma"
 import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL, getBlogListJsonLd } from "@/lib/seo"
 
-const defaultOgImage = `${SITE_URL}/api/og.png?title=${encodeURIComponent("Writing on software, AI & building less.")}&excerpt=${encodeURIComponent("Personal blog, technical articles, and engineering notes by Vivek Verma.")}&tags=ai,engineering`
+const defaultOgImage = `${SITE_URL}/og/home.jpg`
 
 export const metadata: Metadata = {
   title: `${SITE_NAME} — Engineering & Notes`,
@@ -23,18 +23,20 @@ export const metadata: Metadata = {
     images: [
       {
         url: defaultOgImage,
-        width: 1200,
-        height: 630,
+        secureUrl: defaultOgImage,
+        width: 1800,
+        height: 945,
         alt: SITE_NAME,
-        type: 'image/png',
+        type: 'image/jpeg',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
+    site: '@vivekisadev',
+    creator: '@vivekisadev',
     title: `${SITE_NAME} — Engineering & Notes`,
     description: SITE_DESCRIPTION,
-    creator: '@vivekisadev',
     images: [defaultOgImage],
   },
 }

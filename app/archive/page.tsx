@@ -5,7 +5,7 @@ import { getPostsByYearAction, getAllTagsAction } from "@/app/actions/posts"
 
 import { SITE_NAME, SITE_URL } from "@/lib/seo"
 
-const archiveOgImage = `${SITE_URL}/api/og.png?title=${encodeURIComponent("Complete Writing Archive")}&excerpt=${encodeURIComponent("Every article, essay, and engineering deep dive written by Vivek Verma.")}&tags=architecture&cover=/headers/archive-header.webp`
+const archiveOgImage = `${SITE_URL}/og/archive.jpg`
 
 export const metadata: Metadata = {
   title: 'Archive',
@@ -16,10 +16,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Archive | ${SITE_NAME}`,
     description: 'Complete archive of all blog posts and articles written by Vivek Verma.',
-    images: [{ url: archiveOgImage, width: 1200, height: 630, alt: `Archive | ${SITE_NAME}` }],
+    images: [{ url: archiveOgImage, secureUrl: archiveOgImage, width: 1800, height: 945, alt: `Archive | ${SITE_NAME}`, type: 'image/jpeg' }],
   },
   twitter: {
     card: 'summary_large_image',
+    site: '@vivekisadev',
+    creator: '@vivekisadev',
     title: `Archive | ${SITE_NAME}`,
     description: 'Complete archive of all blog posts and articles written by Vivek Verma.',
     images: [archiveOgImage],

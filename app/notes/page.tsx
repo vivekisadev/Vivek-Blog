@@ -1,8 +1,33 @@
+import { Metadata } from "next"
 import { Layout } from "@/components/layout"
 import { NotesPagination } from "@/components/notes-pagination"
 import { getPaginatedNotesAction } from "@/app/actions/notes"
 import { Footer } from "@/components/footer"
 import { LogsHeroIllustration } from "@/components/editorial-illustrations"
+import { SITE_NAME, SITE_URL } from "@/lib/seo"
+
+const notesOgImage = `${SITE_URL}/og/notes.jpg`
+
+export const metadata: Metadata = {
+  title: "My Logs",
+  description: "Daily observations, experiments, and notes from the workbench by Vivek Verma.",
+  alternates: {
+    canonical: "/notes",
+  },
+  openGraph: {
+    title: `My Logs | ${SITE_NAME}`,
+    description: "Daily observations, experiments, and notes from the workbench by Vivek Verma.",
+    images: [{ url: notesOgImage, secureUrl: notesOgImage, width: 1800, height: 945, alt: `My Logs | ${SITE_NAME}`, type: "image/jpeg" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@vivekisadev",
+    creator: "@vivekisadev",
+    title: `My Logs | ${SITE_NAME}`,
+    description: "Daily observations, experiments, and notes from the workbench by Vivek Verma.",
+    images: [notesOgImage],
+  },
+}
 
 export const revalidate = 60
 

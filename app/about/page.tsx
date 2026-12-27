@@ -9,7 +9,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo"
 
 export const dynamic = 'force-static'
 export const revalidate = false 
-const aboutOgImage = `${SITE_URL}/api/og.png?title=${encodeURIComponent("About Vivek Verma")}&excerpt=${encodeURIComponent("Software Engineer, Writer, and Creator of Blogs by Vivek Verma.")}&tags=dev-life&cover=/viveklogo.jpg`
+const aboutOgImage = `${SITE_URL}/og/about.jpg`
 
 export const metadata: Metadata = {
   title: 'About',
@@ -20,10 +20,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: `About | ${SITE_NAME}`,
     description: "About Vivek Verma — Software Engineer, Writer, and Creator of Blogs by Vivek Verma.",
-    images: [{ url: aboutOgImage, width: 1200, height: 630, alt: `About | ${SITE_NAME}` }],
+    images: [{ url: aboutOgImage, secureUrl: aboutOgImage, width: 1800, height: 945, alt: `About | ${SITE_NAME}`, type: 'image/jpeg' }],
   },
   twitter: {
     card: 'summary_large_image',
+    site: '@vivekisadev',
+    creator: '@vivekisadev',
     title: `About | ${SITE_NAME}`,
     description: "About Vivek Verma — Software Engineer, Writer, and Creator of Blogs by Vivek Verma.",
     images: [aboutOgImage],

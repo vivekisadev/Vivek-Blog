@@ -108,29 +108,7 @@ export function getBlogPostingJsonLd(post: {
 }) {
   const url = `${SITE_URL}/posts/${post.id}`
   const description = post.description || post.excerpt || `${post.title} — Posted by ${AUTHOR_NAME}`
-  const ogParams = new URLSearchParams({
-    title: post.title,
-    date: new Date(post.date).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    }),
-    readingTime: String(post.readingTime || 1),
-  })
-  if (post.tags && post.tags.length > 0) {
-    ogParams.set("tags", post.tags.join(","))
-  }
-  if (post.coverImage && !post.coverImage.startsWith("data:")) {
-    ogParams.set("cover", post.coverImage)
-  }
-  if (Array.isArray(post.titleHighlights) && post.titleHighlights.length > 0) {
-    ogParams.set("highlights", JSON.stringify(post.titleHighlights))
-  }
-  if (description) {
-    ogParams.set("excerpt", description.slice(0, 140))
-  }
-  ogParams.set("slug", post.id)
-  const ogImage = `${SITE_URL}/api/og.png?${ogParams.toString()}`
+  const ogImage = `${SITE_URL}/og/${encodeURIComponent(post.id)}.jpg`
 
   return {
     "@context": "https://schema.org",

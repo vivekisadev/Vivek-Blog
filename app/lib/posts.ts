@@ -316,29 +316,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
     ? post.excerpt.slice(0, 160)
     : `${rawText.slice(0, 155)}${rawText.length > 155 ? '...' : ''}`
   const url = `${SITE_URL}/posts/${resolvedParams.id}`
-  const ogParams = new URLSearchParams({
-    title: post.title,
-    date: new Date(post.date).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    }),
-    readingTime: String(post.readingTime || 1),
-  })
-  if (post.tags && post.tags.length > 0) {
-    ogParams.set('tags', post.tags.join(','))
-  }
-  if (post.coverImage && !post.coverImage.startsWith('data:')) {
-    ogParams.set('cover', post.coverImage)
-  }
-  if (post.titleHighlights && post.titleHighlights.length > 0) {
-    ogParams.set('highlights', JSON.stringify(post.titleHighlights))
-  }
-  if (description) {
-    ogParams.set('excerpt', description.slice(0, 140))
-  }
-  ogParams.set('slug', resolvedParams.id)
-  const ogImageUrl = `${SITE_URL}/api/og.png?${ogParams.toString()}`
+  const ogImageUrl = `${SITE_URL}/og/${encodeURIComponent(resolvedParams.id)}.jpg`
 
   return {
     title: post.title,
@@ -364,19 +342,28 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
       images: [
         {
           url: ogImageUrl,
-          width: 1200,
-          height: 630,
+          secureUrl: ogImageUrl,
+          width: 1800,
+          height: 945,
           alt: `${post.title} — Posted by ${AUTHOR_NAME}`,
-          type: 'image/png',
+          type: 'image/jpeg',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
+      site: '@vivekisadev',
+      creator: '@vivekisadev',
       title: `${post.title} | ${AUTHOR_NAME}`,
       description: `${description} — Posted by ${AUTHOR_NAME}.`,
-      creator: '@vivekisadev',
-      images: [ogImageUrl],
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1800,
+          height: 945,
+          alt: `${post.title} — Posted by ${AUTHOR_NAME}`,
+        },
+      ],
     },
   }
 }

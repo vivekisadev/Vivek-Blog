@@ -5,9 +5,22 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        userAgent: "*",
+        userAgent: [
+          "Twitterbot",
+          "facebookexternalhit",
+          "Facebot",
+          "WhatsApp",
+          "LinkedInBot",
+          "Slackbot",
+          "TelegramBot",
+          "Discordbot",
+        ],
         allow: "/",
-        disallow: ["/api/", "/admin/"],
+      },
+      {
+        userAgent: "*",
+        allow: ["/", "/og/", "/api/og.png", "/api/images/"],
+        disallow: ["/admin/", "/api/upload"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

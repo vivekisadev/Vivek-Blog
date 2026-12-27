@@ -81,19 +81,22 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     images: [
       {
-        url: `${SITE_URL}/api/og.png?title=${encodeURIComponent("Writing on software, AI & building less.")}&excerpt=${encodeURIComponent("Personal blog, technical articles, and engineering notes by Vivek Verma.")}&tags=ai,engineering`,
-        width: 1200,
-        height: 630,
+        url: `${SITE_URL}/og/home.jpg`,
+        secureUrl: `${SITE_URL}/og/home.jpg`,
+        width: 1800,
+        height: 945,
         alt: SITE_NAME,
+        type: 'image/jpeg',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
+    site: '@vivekisadev',
+    creator: '@vivekisadev',
     title: `${SITE_NAME} — Engineering & Notes`,
     description: SITE_DESCRIPTION,
-    creator: '@vivekisadev',
-    images: [`${SITE_URL}/api/og.png?title=${encodeURIComponent("Writing on software, AI & building less.")}&excerpt=${encodeURIComponent("Personal blog, technical articles, and engineering notes by Vivek Verma.")}&tags=ai,engineering`],
+    images: [`${SITE_URL}/og/home.jpg`],
   },
   icons: {
     icon: '/icon',

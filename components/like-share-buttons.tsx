@@ -53,10 +53,10 @@ export function LikeShareButtons({
   }, [excerpt])
 
   const ogImageUrl = useMemo(() => {
-    const params = new URLSearchParams({
-      title,
-      slug: id,
-    })
+    if (id) {
+      return `/og/${encodeURIComponent(id)}.jpg`
+    }
+    const params = new URLSearchParams({ title })
     if (cleanExcerpt) params.set("excerpt", cleanExcerpt)
     if (date) params.set("date", date)
     if (readingTime) params.set("readingTime", String(readingTime))
